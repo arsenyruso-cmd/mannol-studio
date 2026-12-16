@@ -21,34 +21,49 @@ description: Production rules, asset lookup workflow, and Photoshop .jsx invaria
    - **Multi-file HiDrive downloads**: HiDrive packs multi-file selections into `src/HiDrive-*.zip` — always extract the latest `.zip` into `src/` before inspecting PNGs.
 3. **Visual label check**: Always inspect the downloaded canister PNG (`read_file`) before writing `.jsx` to verify exact `SAE`, `API`, `ACEA`, `ESTER` badge, and base oil wording.
 
-## 3. `Mannol v8.psd` Layer Invariants
-- **`ЧЗ` (Честный Знак)**: Always `visible = false`.
-- **Title (`МОТОРНОЕ`)**: Match official page + canister label strictly:
-  - `PAO + esters` → `МАСЛО МОТОРНОЕ СИНТЕТИЧЕСКОЕ (PAO + ESTERS)`
-  - `Fully Synthetic` (+ Esters) → `МАСЛО МОТОРНОЕ FULLY SYNTHETIC + ESTERS` (or `МАСЛО МОТОРНОЕ FULLY SYNTHETIC`)
-  - `Semi-synthetic` → `МАСЛО МОТОРНОЕ ПОЛУСИНТЕТИКА` (+ `ESTERS` if present)
-  - `Mineral` → `МАСЛО МОТОРНОЕ МИНЕРАЛЬНОЕ` (+ `ESTERS` if `ESTER` badge is on the label)
-- **Dots (`ФОН`)**:
-  - Motor oils (passenger) → `Точки ЖЕЛТЫЙ`
-  - Agro / garden (`4-Takt Agro`, etc.) → `Точки СИНИЙ`
-  - Marine / Outboard → `Точки ЗЕЛЕНЫЙ`
-  - Transmission → match oil color from `mannol.de/ru`
-- **Approvals (`ДОПУСКИ` & `ДОПУСКИ допы`)**:
-  - Show **up to 4 approvals max** (key specs: `SAE`, `API`, `ACEA`/`ILSAC`/`JASO`/`ISO`, plus at most 1 key OEM approval if relevant). Never drop key specs down to 2 when 3–4 exist.
-  - **Never enable `JASO MA2` on passenger car oils** (even if listed in Recommendations on `mannol.de/ru`) unless it is a moto/agro oil or printed on the canister label. Keep `ДОПУСКИ допы` OFF when unused.
-- **Background (`ФОН`)**:
-  - Passenger cars → `Screenshot_1` ON, `BG_AGRO` and `BG_TRUCK` OFF.
-  - Agro / garden → `BG_AGRO` (`output/bg_mannol_agro.jpg`) ON, `Screenshot_1` and `BG_TRUCK` OFF.
-  - Heavy trucks (`71xx`, UHPD/SHPD) → `BG_TRUCK` (`output/bg_mannol_truck.jpg`) ON, `Screenshot_1` and `BG_AGRO` OFF.
-  - New category backgrounds: `4:3` (`0, 0, 1000×774`), bright/vivid subject positioned **center to upper-center** so it stays clearly visible under the 46% dark overlay.
+## 3. `Mannol v9.psd` Layer Invariants (`1000 × 1334`, 3:4)
+- **Active Template**: `Mannol v9.psd` (with Ozon safe zones in `ВЕРХНЯЯ ШАПКА` and `НИЖНЯЯ ШАПКА`). Always keep `ВЕРХНЯЯ ШАПКА` and `НИЖНЯЯ ШАПКА` ON. No `ЧЗ` (Честный Знак).
+- **Dynamic Header (`V9_HEADER_TEXT`, hide legacy `ТИП МАСЛА`)**:
+  - Always write **`ESTER`** (singular, NOT `ESTERS`).
+  - Line 1 (`14 pt`, `#FECC00`): `МАСЛО МОТОРНОЕ` / `МАСЛО ТРАНСМИССИОННОЕ`.
+  - Line 2 (`10.5 pt`, `#FFFFFF`): match official page + canister label strictly:
+    - `PAO + esters` → `СИНТЕТИЧЕСКОЕ (PAO + ESTER)`
+    - `Fully Synthetic` (+ Esters) → `FULLY SYNTHETIC + ESTER` (or `FULLY SYNTHETIC`)
+    - `Semi-synthetic` → `ПОЛУСИНТЕТИКА` (+ `ESTER` if present)
+    - `Mineral` → `МИНЕРАЛЬНОЕ` (+ `ESTER` if `ESTER` badge is on the label)
+  - Optional Line 3 (`8.5 pt`, `#4FC3F7`): `ДЛЯ 2-T ДВИГАТЕЛЕЙ`, `ДЛЯ 4-T ДВИГАТЕЛЕЙ`, `+ МОЛИБДЕН (MoS2)`, etc.
+  - Auto-fit width within `x: 24..976` (`MAX_HEADER_W = 952`), add subtle `Drop Shadow` (`Multiply`, 60%, 10 px), and vertically center the group between `y = 153` and `y = 345`.
+- **Volume Badge (`ОБЪЕМ`)**: Keep `V9_VOLUME_BADGE` ON and enable the matching volume text (`250 мл`, `420 мл`, `950 мл`, `1 л`, `4 л`, `5 л`, `7 л`, `10 л`, `20 л`).
+- **Dynamic 2D-Adaptive Approvals (`V9_APPROVALS`)**:
+  - Corridor: `x: 24..344` (`TEXT_LEFT_X = 24`, `TEXT_MAX_W = 320`), `y: 525..1015` (strictly above the light concrete bevel).
+  - Font: `Plateia-Bold`, base `13 pt`, min `8.5 pt`. Auto-scale width & auto-wrap by space/`/`, plus auto-step down base font size (`13 → 11 → 9.8 → 8.8 pt`) when 5 blocks are present (transmission oils: 3 OEM approvals + `И ДР.` + `ЦВЕТ:`).
+  - Motor oils: up to 4 approvals max (`SAE`, `API`, `ACEA`/`ILSAC`/`JASO`/`ISO`, plus at most 1 key OEM approval). **Never enable `JASO MA2` on passenger car oils** unless it is a moto/agro oil or printed on the canister label.
+  - Transmission oils: 3 OEM approvals + `И ДР.` + `ЦВЕТ:` (color matching `mannol.de/ru`, e.g., `КРАСНЫЙ` `[229,37,33]`, `ЖЕЛТЫЙ` `[254,204,0]`).
+- **Backgrounds (`ФОН / V9_BACKGROUNDS`)**:
+  - Passenger cars → `V9_BG_CAR`
+  - Heavy trucks (`71xx`, UHPD/SHPD) → `V9_BG_TRUCK`
+  - Agro / garden → `V9_BG_AGRO`
+  - Transmission → `V9_BG_GEARBOX`
+  - Marine / Outboard → `V9_BG_MARINE`
+- **Left Glow (`ФОН / V9_GLOW`)**: Keep `Точки` ON + enable matching glow:
+  - Motor oils (passenger/truck) → `V9_GLOW_YELLOW`
+  - Agro / garden → `V9_GLOW_BLUE`
+  - Marine / Outboard → `V9_GLOW_GREEN`
+  - Transmission → match oil color (`V9_GLOW_RED`, `V9_GLOW_YELLOW`, etc.)
+- **Podiums (`V9_PODIUMS`)**:
+  - Always keep `PODIUM_VERTICAL` ON alongside the active `PODIUM_<vol>` (`PODIUM_250ML`, `PODIUM_420ML`, `PODIUM_1L`, `PODIUM_4L`, `PODIUM_5L`, `PODIUM_7L`, `PODIUM_10L`, `PODIUM_20L`).
 
 ## 4. Photoshop `.jsx` Technical Guardrails
-- **Canister Smart Object (`Прямоугольник 6.psb`)**: Always call `hideAllChildren(canisterGroup)` **AFTER** placing the new canister Smart Object, then set `targetCan.visible = true`. *(Setting `activeLayer` on a hidden layer in Photoshop automatically turns it visible.)*
-- **Missing approval layers (`ДОПУСКИ`)**: Never silently skip a missing layer. If an expected `API`/`ACEA`/`SAE` layer is not found in `Mannol v8.psd`, either auto-create it from a template layer with two-tone styling or report it explicitly in the final `alert(...)`.
-- **Whitespace-normalized layer lookup**: Always normalize spaces (collapse multiple spaces & trim) in `findLayer` so `API  SP` / `API   SP` / `ACEA A3/B4` match reliably.
-- **7L canister guide**: `РАЗМЕТКА` in `Прямоугольник 6.psb` has no `7Л` layer — use `{ x: 68, y: 204, w: 485, h: 518 }` + `Тень 7л`.
-- **Two-tone `SAE` text layers**: Never overwrite an existing styled layer with plain `textItem.contents = ...`. When creating a new `SAE` layer (e.g., `SAE 30`, `SAE 10W-60`), check for both 1-space and 2-space names first; if missing, duplicate `SAE  10W-50` and apply ActionDescriptor `textStyleRange`:
-  - Font: `Plateia-Bold`
-  - Line 1 (`SAE `): `13 pt`, `#FECC00`
-  - Line 2 (viscosity): `13 pt`, `#FFFFFF`
-  - Leading: `20 pt` (`autoLeading: false`)
+- **Never auto-run Photoshop via COM** unless the user explicitly asks — write the `.jsx` script and let the user run it.
+- **Direct Canister Placement (`V9_CANISTER`) — NO `.psb` Smart Object**:
+  - Hide legacy `КАНИСТРА` if present. Place canisters directly into group `V9_CANISTER` (positioned directly above `V9_PODIUMS`) using `fitLayerToBox` with `Math.max` scaling and bottom-center alignment to the exact pixel-measured `V9_CANISTER_BOXES`:
+    - `250ML`: `{ x: 595, y: 553, w: 153, h: 547 }`
+    - `420ML`: `{ x: 581, y: 455, w: 180, h: 645 }`
+    - `1L`:    `{ x: 490, y: 337, w: 350, h: 756 }`
+    - `4L`:    `{ x: 375, y: 412, w: 585, h: 701 }`
+    - `5L`:    `{ x: 374, y: 346, w: 595, h: 759 }`
+    - `7L`:    `{ x: 372, y: 485, w: 579, h: 617 }`
+    - `10L`:   `{ x: 409, y: 410, w: 508, h: 701 }`
+    - `20L`:   `{ x: 372, y: 320, w: 572, h: 787 }`
+- **Whitespace-normalized layer lookup**: Always normalize spaces (collapse multiple spaces, trim, uppercase) in `findLayer` so `1 л` / `1л` and `API  SP` match reliably.
+- **Visibility order**: Always call `hideAllChildren(group)` **after** placing/activating layers, then set target layer(s) `visible = true`.
