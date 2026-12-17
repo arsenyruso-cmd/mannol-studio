@@ -1,1 +1,18 @@
+# Heavy assets & generated outputs
 src/
+final/
+output/
+
+# Binary/design/media files
+*.psd
+*.psb
+*.png
+*.jpg
+*.jpeg
+*.zip
+*.crdownload
+
+# Office temp files & Python cache
+~$*
+__pycache__/
+*.pyc
