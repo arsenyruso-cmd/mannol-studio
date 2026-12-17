@@ -7,19 +7,19 @@ description: Production rules, asset lookup workflow, and Photoshop .jsx invaria
 ## 1. Workflow Cadence & Folder Discipline
 - Work **one SKU / product line at a time** unless the user explicitly asks for a batch.
 - Keep `src/` as-is (Chrome downloads directly into `src/`; it is already in `.gitignore`). Never rename `src/` or commit heavy PNG/PSD/JPG assets to Git.
-- Save custom category backgrounds to `output/`, `.jsx` scripts to `psd/`, and exported covers to `final/`.
+- Save custom category backgrounds to `output/`, `.jsx` scripts to `psd/`, and exported covers to `final/` (transmission oils to `final/transmission_oils/`).
+- After finishing a `.jsx` script, always include ready-to-copy marketplace product titles at the end of the reply in the exact format: `Brand Title Viscosity Category, Type, Volume, Code` using only the numeric product code without `MN` prefix or volume suffix (e.g., `MANNOL MTF-4 75W-80 Масло трансмиссионное, Синтетическое, 1 л, 8104`; omit Viscosity if the product has no SAE grade, e.g., ATF).
 
 ## 2. Asset & Spec Verification (Mandatory Before Writing `.jsx`)
-1. **Official specs**: Check the product page directly on `https://www.mannol.de/ru` via browser (do not rely solely on web search summaries).
+1. **Fast CLI Primary (`scripts/fetch_mannol.py`)**: Run `python scripts/fetch_mannol.py <SKU> <volumes...>` (e.g., `python scripts/fetch_mannol.py MN8219 4 20`) to fetch official specs, fluid color, and 1040×1200 new-design front-view PNGs (`src/MN<code>_<vol>_F.png`) directly from `https://www.mannol.de/ru` in ~1 sec without opening a browser.
    - Note: `mannol.de/ru` requires VPN — if it times out, alert the user to enable VPN.
-2. **Canister PNGs**: Download transparent front-view PNGs (`MN<code>_<vol>_F.png`) in this strict priority order:
-   - **1st (Primary)**: HiDrive `https://my.hidrive.com/share/4xc160g0n0#$/MANNOL/Products/Plastic/New%20color%20and%20design`
-   - **PET bottles (`250ml`, `420ml`, `1L PET`)**: HiDrive `/MANNOL/Products/Plastic/PET`
-   - **2nd (Before `Old design`)**: Check the official product page on `https://www.mannol.de/ru` for the new-design canister image.
-   - **3rd (Last resort ONLY)**: HiDrive `/MANNOL/Products/Plastic/Old design` — never use `Old design` if a new-design image exists on HiDrive or `mannol.de/ru`.
+2. **Fallback Canister PNGs (when missing on `mannol.de/ru` or when full originals are needed)**: Download transparent front-view PNGs (`MN<code>_<vol>_F.png`) via browser in this priority order:
+   - **1st**: HiDrive `https://my.hidrive.com/share/4xc160g0n0#$/MANNOL/Products/Plastic/New%20color%20and%20design` (or `/MANNOL/Products/Plastic/PET` for `250ml`, `420ml`, `1L PET`)
+   - **2nd (Last resort ONLY)**: HiDrive `/MANNOL/Products/Plastic/Old design` — never use `Old design` if a new-design image exists on `mannol.de/ru` or HiDrive.
    - **Skip** any file with `XG` (EU label) or `_B` (back view).
+   - **Safe HiDrive selection (mandatory)**: Always stay in the folder file list view (never use the file preview Download button and never click `Download all`). Select **only** the target file(s) via their row checkbox (`selecticon icon-item-selector`), verify the top button changes from `Download all` to **`Download selection`**, and only then click **`Download selection`**.
    - **Multi-file HiDrive downloads**: HiDrive packs multi-file selections into `src/HiDrive-*.zip` — always extract the latest `.zip` into `src/` before inspecting PNGs.
-3. **Visual label check**: Always inspect the downloaded canister PNG (`read_file`) before writing `.jsx` to verify exact `SAE`, `API`, `ACEA`, `ESTER` badge, and base oil wording.
+3. **Visual label check (zero images in main context)**: Never call `read_file` on canister PNGs in the main conversation (it bloats context and slows down later turns). Instead, have the browser subagent report the exact printed label wording (`SAE`, `API`, `ACEA`, `ESTER` badge, base oil type) as plain text, or — if PNGs are already in `src/` — delegate checking 1 representative PNG to a `research` subagent that returns only the text summary.
 
 ## 3. `Mannol v9.psd` Layer Invariants (`1000 × 1334`, 3:4)
 - **Active Template**: `Mannol v9.psd` (with Ozon safe zones in `ВЕРХНЯЯ ШАПКА` and `НИЖНЯЯ ШАПКА`). Always keep `ВЕРХНЯЯ ШАПКА` and `НИЖНЯЯ ШАПКА` ON. No `ЧЗ` (Честный Знак).
@@ -31,14 +31,17 @@ description: Production rules, asset lookup workflow, and Photoshop .jsx invaria
     - `Fully Synthetic` (+ Esters) → `FULLY SYNTHETIC + ESTER` (or `FULLY SYNTHETIC`)
     - `Semi-synthetic` → `ПОЛУСИНТЕТИКА` (+ `ESTER` if present)
     - `Mineral` → `МИНЕРАЛЬНОЕ` (+ `ESTER` if `ESTER` badge is on the label)
-  - Optional Line 3 (`8.5 pt`, `#4FC3F7`): `ДЛЯ 2-T ДВИГАТЕЛЕЙ`, `ДЛЯ 4-T ДВИГАТЕЛЕЙ`, `+ МОЛИБДЕН (MoS2)`, etc.
+    - **For transmission oils**, combine gearbox type directly into Line 2 whenever possible to keep a clean 2-line header: e.g., `СИНТЕТИЧЕСКОЕ ДЛЯ АКПП`, `СИНТЕТИЧЕСКОЕ ДЛЯ МКПП`, `ПОЛУСИНТЕТИКА ДЛЯ МКПП`, `МИНЕРАЛЬНОЕ ДЛЯ МКПП`, `СИНТЕТИЧЕСКОЕ ДЛЯ ВАРИАТОРОВ (CVT)`, `СИНТЕТИЧЕСКОЕ ДЛЯ КПП DSG / DCT`.
+  - Line 3 (`8.5 pt`, `#4FC3F7`):
+    - Optional for motor oils (`ДЛЯ 2-T ДВИГАТЕЛЕЙ`, `ДЛЯ 4-T ДВИГАТЕЛЕЙ`, `+ МОЛИБДЕН (MoS2)`, etc.).
+    - Optional for transmission oils — use only when an extra OEM/special callout doesn't fit cleanly in Line 2 (e.g., `TOYOTA / LEXUS / AISIN AW` or `ДЛЯ ВОДНОЙ ТЕХНИКИ`).
   - Auto-fit width within `x: 24..976` (`MAX_HEADER_W = 952`), add subtle `Drop Shadow` (`Multiply`, 60%, 10 px), and vertically center the group between `y = 153` and `y = 345`.
-- **Volume Badge (`ОБЪЕМ`)**: Keep `V9_VOLUME_BADGE` ON and enable the matching volume text (`250 мл`, `420 мл`, `950 мл`, `1 л`, `4 л`, `5 л`, `7 л`, `10 л`, `20 л`).
+- **Volume Badge (`ОБЪЕМ`)**: Keep `V9_VOLUME_BADGE` ON and enable the matching volume text (`250 мл`, `420 мл`, `850 мл`, `950 мл`, `1 л`, `4 л`, `5 л`, `7 л`, `10 л`, `20 л`). (`850 мл` and `950 мл` reuse `PODIUM_1L` and the `1L` canister box.)
 - **Dynamic 2D-Adaptive Approvals (`V9_APPROVALS`)**:
   - Corridor: `x: 24..344` (`TEXT_LEFT_X = 24`, `TEXT_MAX_W = 320`), `y: 525..1015` (strictly above the light concrete bevel).
-  - Font: `Plateia-Bold`, base `13 pt`, min `8.5 pt`. Auto-scale width & auto-wrap by space/`/`, plus auto-step down base font size (`13 → 11 → 9.8 → 8.8 pt`) when 5 blocks are present (transmission oils: 3 OEM approvals + `И ДР.` + `ЦВЕТ:`).
+  - Font: `Plateia-Bold`, base `13 pt`, min `8.5 pt`, internal leading `1.08×` (keeps lines of one approval tight), block gap `DEFAULT_GAP_Y = 26` (min `18 px`). Auto-scale width & auto-wrap by space/`/`, plus auto-step down base font size (`13 → 11 → 9.8 → 8.8 pt`) when 5 blocks are present.
   - Motor oils: up to 4 approvals max (`SAE`, `API`, `ACEA`/`ILSAC`/`JASO`/`ISO`, plus at most 1 key OEM approval). **Never enable `JASO MA2` on passenger car oils** unless it is a moto/agro oil or printed on the canister label.
-  - Transmission oils: 3 OEM approvals + `И ДР.` + `ЦВЕТ:` (color matching `mannol.de/ru`, e.g., `КРАСНЫЙ` `[229,37,33]`, `ЖЕЛТЫЙ` `[254,204,0]`).
+  - Transmission oils: 3 key specs/OEM approvals + yellow `И ДР.` (`#FECC00`, **only when total specs > 3**; otherwise show all specs and omit `И ДР.`) + `ЦВЕТ:` (if stated on `mannol.de/ru`, sized at `Math.max(7.5, curBasePt * 0.72)`). Always use simple base color names (`КРАСНЫЙ` `[229,37,33]`, `ЖЕЛТЫЙ` `[254,204,0]`, `ЗЕЛЕНЫЙ`, `СИНИЙ`) — never compound shades like `ЖЕЛТО-КОРИЧНЕВЫЙ` (use `ЖЕЛТЫЙ`).
 - **Backgrounds (`ФОН / V9_BACKGROUNDS`)**:
   - Passenger cars → `V9_BG_CAR`
   - Heavy trucks (`71xx`, UHPD/SHPD) → `V9_BG_TRUCK`
@@ -46,15 +49,17 @@ description: Production rules, asset lookup workflow, and Photoshop .jsx invaria
   - Transmission → `V9_BG_GEARBOX`
   - Marine / Outboard → `V9_BG_MARINE`
 - **Left Glow (`ФОН / V9_GLOW`)**: Keep `Точки` ON + enable matching glow:
-  - Motor oils (passenger/truck) → `V9_GLOW_YELLOW`
-  - Agro / garden → `V9_GLOW_BLUE`
-  - Marine / Outboard → `V9_GLOW_GREEN`
-  - Transmission → match oil color (`V9_GLOW_RED`, `V9_GLOW_YELLOW`, etc.)
+  - **Priority rule (all categories)**: If the fluid color is explicitly stated on `mannol.de/ru` (whether motor oil, transmission oil, etc.), **always** enable the matching `V9_GLOW_*` color (`V9_GLOW_RED`, `V9_GLOW_YELLOW`, `V9_GLOW_GREEN`, `V9_GLOW_BLUE`, etc.).
+  - Defaults when color is not stated on the site:
+    - Motor oils (passenger/truck) & Transmission → `V9_GLOW_YELLOW`
+    - Agro / garden → `V9_GLOW_BLUE`
+    - Marine / Outboard → `V9_GLOW_GREEN`
 - **Podiums (`V9_PODIUMS`)**:
   - Always keep `PODIUM_VERTICAL` ON alongside the active `PODIUM_<vol>` (`PODIUM_250ML`, `PODIUM_420ML`, `PODIUM_1L`, `PODIUM_4L`, `PODIUM_5L`, `PODIUM_7L`, `PODIUM_10L`, `PODIUM_20L`).
 
 ## 4. Photoshop `.jsx` Technical Guardrails
 - **Never auto-run Photoshop via COM** unless the user explicitly asks — write the `.jsx` script and let the user run it.
+- **Shared engine**: Always use `#include "v9_engine.jsxinc"` so each SKU script (`psd/build_v9_mnXXXX.jsx`) is a compact ~30-line config calling `runV9Build(PRODUCT_CONFIG, VARIANTS, FINAL_DIR, "MNXXXX")`.
 - **Direct Canister Placement (`V9_CANISTER`) — NO `.psb` Smart Object**:
   - Hide legacy `КАНИСТРА` if present. Place canisters directly into group `V9_CANISTER` (positioned directly above `V9_PODIUMS`) using `fitLayerToBox` with `Math.max` scaling and bottom-center alignment to the exact pixel-measured `V9_CANISTER_BOXES`:
     - `250ML`: `{ x: 595, y: 553, w: 153, h: 547 }`
