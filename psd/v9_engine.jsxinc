@@ -14,7 +14,7 @@ var V9_CANISTER_BOXES = {
     "420ML": { x: 581, y: 455, w: 180, h: 645 },
     "1L":    { x: 490, y: 337, w: 350, h: 756 },
     "4L":    { x: 375, y: 412, w: 585, h: 701 },
-    "5L":    { x: 374, y: 346, w: 595, h: 759 },
+    "5L":    { x: 375, y: 340, w: 594, h: 770 },
     "7L":    { x: 372, y: 485, w: 579, h: 617 },
     "10L":   { x: 409, y: 410, w: 508, h: 701 },
     "20L":   { x: 372, y: 320, w: 572, h: 787 }
@@ -170,6 +170,98 @@ function applySubtleDropShadow(doc, layer) {
     ds.putUnitDouble(charIDToTypeID("blur"), charIDToTypeID("#Pxl"), 10.0);
 
     fxDesc.putObject(charIDToTypeID("DrSh"), charIDToTypeID("DrSh"), ds);
+    desc.putObject(charIDToTypeID("T   "), charIDToTypeID("Lefx"), fxDesc);
+    executeAction(charIDToTypeID("setd"), desc, DialogModes.NO);
+}
+
+function applyCanisterBottomShadow(doc, layer, includeGradient) {
+    if (includeGradient === undefined) includeGradient = true;
+    doc.activeLayer = layer;
+    var desc = new ActionDescriptor();
+    var ref = new ActionReference();
+    ref.putProperty(charIDToTypeID("Prpr"), charIDToTypeID("Lefx"));
+    ref.putEnumerated(charIDToTypeID("Lyr "), charIDToTypeID("Ordn"), charIDToTypeID("Trgt"));
+    desc.putReference(charIDToTypeID("null"), ref);
+
+    var fxDesc = new ActionDescriptor();
+    fxDesc.putUnitDouble(charIDToTypeID("Scl "), charIDToTypeID("#Prc"), 100.0);
+
+    var cBlack = new ActionDescriptor();
+    cBlack.putDouble(charIDToTypeID("Rd  "), 0.0);
+    cBlack.putDouble(charIDToTypeID("Grn "), 0.0);
+    cBlack.putDouble(charIDToTypeID("Bl  "), 0.0);
+
+    // 1. Gradient Overlay: bottom-edge ambient occlusion on the canister's curved lip
+    if (includeGradient) {
+        var grfl = new ActionDescriptor();
+        grfl.putBoolean(charIDToTypeID("enab"), true);
+        grfl.putEnumerated(charIDToTypeID("Md  "), charIDToTypeID("BlnM"), charIDToTypeID("Mltp"));
+        grfl.putUnitDouble(charIDToTypeID("Opct"), charIDToTypeID("#Prc"), 68.0);
+        grfl.putEnumerated(charIDToTypeID("Type"), charIDToTypeID("GrdT"), charIDToTypeID("Lnr "));
+        grfl.putBoolean(charIDToTypeID("Rvrs"), false);
+        grfl.putBoolean(charIDToTypeID("Dthr"), true);
+        grfl.putBoolean(charIDToTypeID("Algn"), true);
+        grfl.putUnitDouble(charIDToTypeID("Angl"), charIDToTypeID("#Ang"), 90.0);
+        grfl.putUnitDouble(charIDToTypeID("Scl "), charIDToTypeID("#Prc"), 100.0);
+
+        var grad = new ActionDescriptor();
+        grad.putString(charIDToTypeID("Nm  "), "CanisterBottomAO");
+        grad.putEnumerated(charIDToTypeID("GrdF"), charIDToTypeID("GrdF"), charIDToTypeID("CstS"));
+        grad.putDouble(charIDToTypeID("Intr"), 4096.0);
+
+        var clrs = new ActionList();
+        var cs1 = new ActionDescriptor();
+        cs1.putObject(charIDToTypeID("Clr "), charIDToTypeID("RGBC"), cBlack);
+        cs1.putEnumerated(charIDToTypeID("Type"), charIDToTypeID("Clry"), charIDToTypeID("UsrS"));
+        cs1.putInteger(charIDToTypeID("Lctn"), 0);
+        cs1.putInteger(charIDToTypeID("Mdpn"), 50);
+        clrs.putObject(charIDToTypeID("Clrt"), cs1);
+
+        var cs2 = new ActionDescriptor();
+        cs2.putObject(charIDToTypeID("Clr "), charIDToTypeID("RGBC"), cBlack);
+        cs2.putEnumerated(charIDToTypeID("Type"), charIDToTypeID("Clry"), charIDToTypeID("UsrS"));
+        cs2.putInteger(charIDToTypeID("Lctn"), 4096);
+        cs2.putInteger(charIDToTypeID("Mdpn"), 50);
+        clrs.putObject(charIDToTypeID("Clrt"), cs2);
+        grad.putList(charIDToTypeID("Clrs"), clrs);
+
+        var trns = new ActionList();
+        var ts1 = new ActionDescriptor();
+        ts1.putUnitDouble(charIDToTypeID("Opct"), charIDToTypeID("#Prc"), 100.0);
+        ts1.putInteger(charIDToTypeID("Lctn"), 0);
+        ts1.putInteger(charIDToTypeID("Mdpn"), 50);
+        trns.putObject(charIDToTypeID("TrnS"), ts1);
+
+        var ts2 = new ActionDescriptor();
+        ts2.putUnitDouble(charIDToTypeID("Opct"), charIDToTypeID("#Prc"), 0.0);
+        ts2.putInteger(charIDToTypeID("Lctn"), 328); // ~8% height from bottom edge
+        ts2.putInteger(charIDToTypeID("Mdpn"), 50);
+        trns.putObject(charIDToTypeID("TrnS"), ts2);
+
+        var ts3 = new ActionDescriptor();
+        ts3.putUnitDouble(charIDToTypeID("Opct"), charIDToTypeID("#Prc"), 0.0);
+        ts3.putInteger(charIDToTypeID("Lctn"), 4096);
+        ts3.putInteger(charIDToTypeID("Mdpn"), 50);
+        trns.putObject(charIDToTypeID("TrnS"), ts3);
+        grad.putList(charIDToTypeID("Trns"), trns);
+
+        grfl.putObject(charIDToTypeID("Grad"), charIDToTypeID("Grdn"), grad);
+        fxDesc.putObject(charIDToTypeID("GrFl"), charIDToTypeID("GrFl"), grfl);
+    }
+
+    // 2. Subtle tight contact Drop Shadow on the concrete seam
+    var ds = new ActionDescriptor();
+    ds.putBoolean(charIDToTypeID("enab"), true);
+    ds.putEnumerated(charIDToTypeID("Md  "), charIDToTypeID("BlnM"), charIDToTypeID("Mltp"));
+    ds.putObject(charIDToTypeID("Clr "), charIDToTypeID("RGBC"), cBlack);
+    ds.putUnitDouble(charIDToTypeID("Opct"), charIDToTypeID("#Prc"), 45.0);
+    ds.putBoolean(charIDToTypeID("uglg"), false);
+    ds.putUnitDouble(charIDToTypeID("lagl"), charIDToTypeID("#Ang"), 90.0);
+    ds.putUnitDouble(charIDToTypeID("Dstn"), charIDToTypeID("#Pxl"), 4.0);
+    ds.putUnitDouble(charIDToTypeID("Ckmt"), charIDToTypeID("#Pxl"), 0.0);
+    ds.putUnitDouble(charIDToTypeID("blur"), charIDToTypeID("#Pxl"), 9.0);
+    fxDesc.putObject(charIDToTypeID("DrSh"), charIDToTypeID("DrSh"), ds);
+
     desc.putObject(charIDToTypeID("T   "), charIDToTypeID("Lefx"), fxDesc);
     executeAction(charIDToTypeID("setd"), desc, DialogModes.NO);
 }
@@ -458,6 +550,7 @@ function runV9Build(cfg, variants, finalDir, skuCode) {
             placed.name = item.sku;
             placed.move(canGroup, ElementPlacement.INSIDE);
             fitLayerToBox(placed, V9_CANISTER_BOXES[item.boxKey]);
+            applyCanisterBottomShadow(doc, placed, item.boxKey !== "1L");
 
             var outPath = finalDir + "/" + item.sku + ".jpg";
             saveJpeg(doc, outPath);

@@ -66,7 +66,7 @@ description: Production rules, asset lookup workflow, and Photoshop .jsx invaria
     - `420ML`: `{ x: 581, y: 455, w: 180, h: 645 }`
     - `1L`:    `{ x: 490, y: 337, w: 350, h: 756 }`
     - `4L`:    `{ x: 375, y: 412, w: 585, h: 701 }`
-    - `5L`:    `{ x: 374, y: 346, w: 595, h: 759 }`
+    - `5L`:    `{ x: 375, y: 340, w: 594, h: 770 }`
     - `7L`:    `{ x: 372, y: 485, w: 579, h: 617 }`
     - `10L`:   `{ x: 409, y: 410, w: 508, h: 701 }`
     - `20L`:   `{ x: 372, y: 320, w: 572, h: 787 }`
