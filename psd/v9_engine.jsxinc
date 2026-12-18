@@ -464,7 +464,7 @@ function runV9Build(cfg, variants, finalDir, skuCode) {
             exported.push(item.sku + ".jpg");
         }
 
-        alert("Done! Exported " + skuCode + " (v9) to " + finalDir + ":\n- " + exported.join("\n- "));
+        // Silent completion (no blocking alert dialog)
     } catch (e) {
         alert("Error " + skuCode + ":\n" + e.message + " (line " + e.line + ")");
     } finally {

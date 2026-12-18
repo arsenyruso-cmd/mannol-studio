@@ -40,20 +40,23 @@ def strip_tags(text: str) -> str:
 
 CATEGORY_URLS = [
     "/ru/produkty/transmissionnye-masla-i-zhidkosti",
-    "/ru/produkty/motornye-masla-dlya-legkovyh-avtomobilej-i-mikroavtobusov",
-    "/ru/produkty/motornye-masla-dlya-gruzovyh-avtomobilej-i-avtobusov",
-    "/ru/produkty/masla-dlya-maloj-tehniki",
-    "/ru/produkty/masla-dlya-selhozmashin",
+    "/ru/produkty/motornye-masla-dlya-legkovykh-avtomobilei",
+    "/ru/produkty/motornye-masla-dlya-gruzovogo-i-avtobusnogo-parka",
+    "/ru/produkty/masla-dlya-selskokhozyaistvennoi-i-stroitelnoi-tekhniki",
+    "/ru/produkty/masla-dlya-mototekhniki-i-navesnykh-motorov",
+    "/ru/produkty/sudovye-masla",
     "/ru/produkty/industrialnye-masla",
-    "/ru/produkty/avtohimiya",
+    "/ru/produkty/avtomobilnye-tekhnicheskie-zhidkosti",
 ]
 
 
 def find_product_url(code_num: str) -> tuple[str, str]:
-    # Prioritize transmission category for 8xxx codes, motor oils for 7xxx codes
+    # Prioritize likely category by code prefix for instant 1-request lookup
     ordered = list(CATEGORY_URLS)
     if code_num.startswith("7"):
         ordered[0], ordered[1] = ordered[1], ordered[0]
+    elif code_num.startswith("2"):
+        ordered.insert(0, ordered.pop(3))
 
     for cat in ordered:
         try:
