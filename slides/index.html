@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANNOL Infographic Studio — Мастер-хаб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/products.js?v=2"></script>
+  <script src="js/core.js?v=2"></script>
+  <style>
+    @font-face {
+      font-family: 'Plateia';
+      src: url('assets/fonts/Plateia-Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'DINPro';
+      src: url('assets/fonts/DINPro-Medium.ttf') format('truetype');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'DINPro';
+      src: url('assets/fonts/DINPro-Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+    body {
+      font-family: 'DINPro', system-ui, sans-serif;
+      background: #080a0f;
+      color: #f1f5f9;
+    }
+    .font-plateia { font-family: 'Plateia', sans-serif; }
+    .panel {
+      background: rgba(15, 20, 31, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+    }
+    .inp {
+      width: 100%;
+      background: #0b0f18;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 8px 11px;
+      color: #f8fafc;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .inp:focus { border-color: #FECC00; }
+    .lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .preview-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1000 / 1334;
+      background: #05070b;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(254, 204, 0, 0.28);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+    }
+    .preview-iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1000px;
+      height: 1334px;
+      border: 0;
+      transform-origin: top left;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: #FECC00;
+      color: #090C12;
+      border-color: #FECC00;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-[1620px] mx-auto px-5 py-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_500px] xl:grid-cols-[minmax(0,1fr)_540px] gap-6 items-start">
+
+    <!-- LEFT COLUMN: CONTROLS & LIVE EDITOR -->
+    <div class="min-w-0 space-y-5">
+      <!-- Top Header -->
+      <header class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4FC3F7]">
+            ООО ТД «Русойл» • Официальный дистрибьютор MANNOL
+          </div>
+          <h1 class="font-plateia text-2xl sm:text-3xl tracking-tight mt-1">
+            <span class="text-[#FECC00]">MANNOL</span> <span class="text-white/30">//</span> SLIDE STUDIO
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300">1000×1334 (3:4)</span>
+          <button id="btn-export-json" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold cursor-pointer">
+            ↓ Бэкап JSON
+          </button>
+          <label class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-bold cursor-pointer">
+            ↑ Импорт JSON
+            <input id="inp-import-json" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+        </div>
+      </header>
+
+      <!-- Active Product Selector -->
+      <section class="panel p-4 flex flex-wrap items-center justify-between gap-4 border-[#FECC00]/30">
+        <div class="flex items-center gap-3">
+          <span class="w-3 h-3 rounded-full bg-[#FECC00] shadow-[0_0_12px_#FECC00]"></span>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FECC00]">Активный продукт</div>
+            <div id="prod-subtitle" class="text-xs text-slate-400">MN7202 • Мототехника 4T • 1 л</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="prod-select" class="inp !w-auto min-w-[260px] font-bold"></select>
+          <button id="btn-reset-slide" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-300 cursor-pointer">
+            Сбросить слайд
+          </button>
+        </div>
+      </section>
+
+      <!-- Gallery Slots Overview -->
+      <section class="panel p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Галерея карточки Ozon</h2>
+          <span class="text-[11px] text-slate-500">Кликните по слоту для предпросмотра</span>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs">
+          <button data-preview-tab="cover" class="slot-card p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-left">
+            <div class="text-[10px] font-bold text-[#4FC3F7]">#01</div>
+            <div class="font-bold text-white mt-0.5">Обложка</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5">Готова (v9)</div>
+          </button>
+          <button data-preview-tab="specs" class="slot-card p-2.5 rounded-xl bg-[#FECC00]/15 border border-[#FECC00] cursor-pointer text-left">
+            <div class="text-[10px] font-bold text-[#FECC00]">#02</div>
+            <div class="font-bold text-white mt-0.5">Спецификации</div>
+            <div class="text-[10px] text-[#FECC00] mt-0.5">Редактор</div>
+          </button>
+          <button data-preview-tab="props" class="slot-card p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-left">
+            <div class="text-[10px] font-bold text-[#4FC3F7]">#03</div>
+            <div class="font-bold text-white mt-0.5">Свойства + ФХХ</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5">Готов</div>
+          </button>
+          <button data-preview-tab="verify" class="slot-card p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-left">
+            <div class="text-[10px] font-bold text-[#4FC3F7]">#04</div>
+            <div class="font-bold text-white mt-0.5">Оригинал</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5">Бренд</div>
+          </button>
+          <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/5 opacity-50 text-left">
+            <div class="text-[10px] font-bold text-slate-500">#05</div>
+            <div class="font-bold text-slate-300 mt-0.5">Смена дизайна</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">Бренд</div>
+          </div>
+          <button data-preview-tab="cert" class="slot-card p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-left">
+            <div class="text-[10px] font-bold text-[#4FC3F7]">#07</div>
+            <div class="font-bold text-white mt-0.5">Сертификат</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5">Бренд</div>
+          </button>
+          <button data-preview-tab="about" class="slot-card p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-left">
+            <div class="text-[10px] font-bold text-[#4FC3F7]">#08</div>
+            <div class="font-bold text-white mt-0.5">О ТД Русойл</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5">Бренд</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- LIVE EDITOR FOR SLIDE 02 -->
+      <section class="panel p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+          <div>
+            <h2 class="font-plateia text-base text-[#FECC00]">СЛАЙД 02 // НАЗНАЧЕНИЕ И СПЕЦИФИКАЦИИ</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Все изменения сразу отображаются в превью справа и сохраняются автоматически</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-300">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="chk-top-shapka" type="checkbox" class="accent-[#FECC00] w-4 h-4" checked />
+              Верхняя шапка
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input id="chk-bottom-shapka" type="checkbox" class="accent-[#FECC00] w-4 h-4" checked />
+              Нижняя шапка
+            </label>
+            <label class="flex items-center gap-2">
+              <span>Затемнение: <span id="lbl-bg-dim" class="text-[#FECC00]">0%</span></span>
+              <input id="rng-bg-dim" type="range" min="0" max="100" value="0" class="accent-[#FECC00] w-24 cursor-pointer" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Header Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="lbl">Артикул (чип)</label>
+            <input id="inp-code" class="inp" />
+          </div>
+          <div>
+            <label class="lbl">Подзаголовок</label>
+            <input id="inp-eyebrow" class="inp" />
+          </div>
+          <div>
+            <label class="lbl">Название линейки</label>
+            <input id="inp-name" class="inp" />
+          </div>
+          <div>
+            <label class="lbl">Вязкость (жёлтым)</label>
+            <input id="inp-viscosity" class="inp" />
+          </div>
+        </div>
+
+        <!-- Spec Rows -->
+        <div>
+          <div class="lbl mb-2 text-[#4FC3F7]">Блоки характеристик (левая колонка)</div>
+          <div id="rows-editor" class="space-y-3"></div>
+        </div>
+
+        <!-- Bottom Approvals Band -->
+        <div class="pt-3 border-t border-white/10 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="lbl">Заголовок блока спецификаций</label>
+              <input id="inp-app-title" class="inp" />
+            </div>
+            <div>
+              <label class="lbl">Правая подпись (технология)</label>
+              <input id="inp-app-source" class="inp" />
+            </div>
+          </div>
+
+          <div>
+            <label class="lbl">Ключевые спецификации (формат: SAE: 10W-40 | API: SL | JASO: MA/MA2)</label>
+            <input id="inp-approvals" class="inp font-mono" />
+          </div>
+
+          <div>
+            <label class="lbl">OEM-допуски (опционально, через запятую — появятся отдельной строкой снизу)</label>
+            <input id="inp-oem" class="inp" placeholder="Например: VW 502 00/505 00, MB 229.5, BMW LL-01, Renault RN0710" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: STICKY LIVE PREVIEW -->
+    <aside class="lg:sticky lg:top-5 space-y-3">
+      <div class="panel p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="tab-cover" class="tab-btn">#01</button>
+            <button id="tab-specs" class="tab-btn active">#02</button>
+            <button id="tab-props" class="tab-btn">#03</button>
+            <button id="tab-verify" class="tab-btn">#04</button>
+            <button id="tab-cert" class="tab-btn">#07</button>
+            <button id="tab-about" class="tab-btn">#08 О нас</button>
+          </div>
+          <div id="props-variant-bar" class="hidden items-center gap-1">
+            <button data-var="a" class="var-btn tab-btn active !px-2.5 !py-1">A</button>
+            <button data-var="b" class="var-btn tab-btn !px-2.5 !py-1">B</button>
+            <button data-var="c" class="var-btn tab-btn !px-2.5 !py-1">C</button>
+          </div>
+          <span id="export-status" class="text-xs font-bold text-emerald-400"></span>
+        </div>
+
+        <!-- Preview Stage -->
+        <div id="preview-wrap" class="preview-frame-wrap">
+          <img id="cover-preview-img" src="../final/MN7202_1L.jpg" alt="Обложка" class="w-full h-full object-cover hidden" />
+          <iframe id="slide-iframe" src="slide_02_specs.html?v=4" class="preview-iframe"></iframe>
+          <iframe id="slide-iframe-props" src="slide_03_props.html?v=6" class="preview-iframe hidden"></iframe>
+          <iframe id="slide-iframe-verify" src="slide_04_verify.html?v=2" class="preview-iframe hidden"></iframe>
+          <iframe id="slide-iframe-cert" src="slide_07_cert.html?v=2" class="preview-iframe hidden"></iframe>
+          <iframe id="slide-iframe-about" src="slide_08_about.html?v=1" class="preview-iframe hidden"></iframe>
+        </div>
+
+        <!-- Export Actions -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="btn-export-png" class="py-2.5 px-4 rounded-xl bg-[#FECC00] hover:brightness-110 text-[#090C12] font-bold text-sm cursor-pointer transition">
+            ↓ Скачать PNG
+          </button>
+          <button id="btn-export-jpg" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm cursor-pointer transition">
+            ↓ Скачать JPG
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      let activeProd = MannolProducts.getProductById(MannolCore.getLastProductId());
+      let state = null;
+      let activeTab = 'specs';
+      let activePropsVariant = 'a';
+
+      const iframe = document.getElementById('slide-iframe');
+      const iframeProps = document.getElementById('slide-iframe-props');
+      const iframeVerify = document.getElementById('slide-iframe-verify');
+      const iframeCert = document.getElementById('slide-iframe-cert');
+      const iframeAbout = document.getElementById('slide-iframe-about');
+      const previewWrap = document.getElementById('preview-wrap');
+      const coverImg = document.getElementById('cover-preview-img');
+      const statusEl = document.getElementById('export-status');
+
+      function scaleIframe() {
+        const w = previewWrap.clientWidth || 500;
+        const scale = w / 1000;
+        iframe.style.transform = `scale(${scale})`;
+        if (iframeProps) iframeProps.style.transform = `scale(${scale})`;
+        if (iframeVerify) iframeVerify.style.transform = `scale(${scale})`;
+        if (iframeCert) iframeCert.style.transform = `scale(${scale})`;
+        if (iframeAbout) iframeAbout.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener('resize', scaleIframe);
+      setTimeout(scaleIframe, 50);
+
+      function buildDefaultState(prod) {
+        return {
+          code: prod.code,
+          name: prod.name,
+          viscosity: prod.viscosity,
+          isEster: prod.isEster,
+          canisterImg: prod.canisterImg,
+          canisterWide: prod.canisterWide,
+          bgImg: prod.bgImg,
+          ...JSON.parse(JSON.stringify(prod.specs))
+        };
+      }
+
+      function populateProducts() {
+        const sel = document.getElementById('prod-select');
+        const all = MannolProducts.getAllProducts();
+        sel.innerHTML = all.map(p =>
+          `<option value="${p.id}" ${p.id === activeProd.id ? 'selected' : ''}>${p.code} — ${p.name} ${p.viscosity} (${p.volume})</option>`
+        ).join('');
+      }
+
+      function fillEditor() {
+        document.getElementById('prod-subtitle').textContent = `${activeProd.code} • ${activeProd.category} • ${activeProd.volume}`;
+        coverImg.src = activeProd.coverImg;
+
+        document.getElementById('chk-top-shapka').checked = state.showTopShapka !== false;
+        document.getElementById('chk-bottom-shapka').checked = state.showBottomShapka !== false;
+        const dimVal = Number(state.bgDim || 0);
+        document.getElementById('rng-bg-dim').value = dimVal;
+        document.getElementById('lbl-bg-dim').textContent = `${dimVal}%`;
+        document.getElementById('inp-code').value = state.code || '';
+        document.getElementById('inp-eyebrow').value = state.eyebrow || '';
+        document.getElementById('inp-name').value = state.name || '';
+        document.getElementById('inp-viscosity').value = state.viscosity || '';
+        document.getElementById('inp-app-title').value = state.approvalsTitle || '';
+        document.getElementById('inp-app-source').value = state.approvalsSource || '';
+        document.getElementById('inp-approvals').value = (state.approvals || []).map(a => `${a.key}: ${a.value}`).join(' | ');
+        document.getElementById('inp-oem').value = (state.oemList || []).join(', ');
+
+        const rowsWrap = document.getElementById('rows-editor');
+        rowsWrap.innerHTML = (state.rows || []).map((r, i) => `
+          <div class="p-3 rounded-xl bg-[#0a0e17] border border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-start">
+            <div class="sm:col-span-3">
+              <label class="lbl">0${i + 1} Подпись</label>
+              <input data-row="${i}" data-field="label" class="inp row-inp" value="${MannolCore.escapeHtml(r.label)}" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="lbl">Главное значение</label>
+              <input data-row="${i}" data-field="value" class="inp row-inp font-bold" value="${MannolCore.escapeHtml(r.value)}" />
+            </div>
+            <div class="sm:col-span-5">
+              <label class="lbl">Пояснение</label>
+              <input data-row="${i}" data-field="note" class="inp row-inp" value="${MannolCore.escapeHtml(r.note)}" />
+            </div>
+          </div>
+        `).join('');
+
+        rowsWrap.querySelectorAll('.row-inp').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const idx = Number(inp.dataset.row);
+            const field = inp.dataset.field;
+            state.rows[idx][field] = inp.value;
+            persistAndSync();
+          });
+        });
+      }
+
+      function syncPropsIframe() {
+        if (iframeProps && iframeProps.contentWindow) {
+          const propsPayload = {
+            code: state.code,
+            name: state.name,
+            viscosity: state.viscosity,
+            isEster: state.isEster,
+            bgImg: state.bgImg,
+            bgDim: state.bgDim || 0,
+            showTopShapka: state.showTopShapka,
+            showBottomShapka: state.showBottomShapka,
+            variant: activePropsVariant,
+            ...(activeProd.props || {})
+          };
+          iframeProps.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: propsPayload }, '*');
+        }
+      }
+
+      function persistAndSync() {
+        MannolCore.saveSlideState(activeProd.id, 'specs', state);
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: state }, '*');
+        }
+        syncPropsIframe();
+        if (iframeVerify && iframeVerify.contentWindow) {
+          iframeVerify.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
+        }
+        if (iframeCert && iframeCert.contentWindow) {
+          iframeCert.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
+        }
+        if (iframeAbout && iframeAbout.contentWindow) {
+          iframeAbout.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
+        }
+      }
+
+      function loadProduct(id) {
+        activeProd = MannolProducts.getProductById(id);
+        MannolCore.setLastProductId(activeProd.id);
+        state = MannolCore.loadSlideState(activeProd.id, 'specs', buildDefaultState(activeProd));
+        fillEditor();
+        persistAndSync();
+      }
+
+      function setPreviewTab(tab) {
+        activeTab = tab;
+        document.getElementById('tab-cover').classList.toggle('active', tab === 'cover');
+        document.getElementById('tab-specs').classList.toggle('active', tab === 'specs');
+        document.getElementById('tab-props').classList.toggle('active', tab === 'props');
+        document.getElementById('tab-verify').classList.toggle('active', tab === 'verify');
+        document.getElementById('tab-cert').classList.toggle('active', tab === 'cert');
+        document.getElementById('tab-about').classList.toggle('active', tab === 'about');
+        const varBar = document.getElementById('props-variant-bar');
+        if (varBar) {
+          varBar.classList.toggle('hidden', tab !== 'props');
+          varBar.classList.toggle('flex', tab === 'props');
+        }
+        coverImg.classList.toggle('hidden', tab !== 'cover');
+        iframe.classList.toggle('hidden', tab !== 'specs');
+        if (iframeProps) iframeProps.classList.toggle('hidden', tab !== 'props');
+        if (iframeVerify) iframeVerify.classList.toggle('hidden', tab !== 'verify');
+        if (iframeCert) iframeCert.classList.toggle('hidden', tab !== 'cert');
+        if (iframeAbout) iframeAbout.classList.toggle('hidden', tab !== 'about');
+        if (tab === 'props') syncPropsIframe();
+        if (tab === 'verify' && iframeVerify && iframeVerify.contentWindow) {
+          iframeVerify.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
+        }
+        if (tab === 'cert' && iframeCert && iframeCert.contentWindow) {
+          iframeCert.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
+        }
+        if (tab === 'about' && iframeAbout && iframeAbout.contentWindow) {
+          iframeAbout.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
+        }
+      }
+
+      // Bindings
+      document.getElementById('prod-select').addEventListener('change', e => loadProduct(e.target.value));
+      document.getElementById('btn-reset-slide').addEventListener('click', () => {
+        MannolCore.resetSlideState(activeProd.id, 'specs');
+        loadProduct(activeProd.id);
+      });
+
+      document.getElementById('chk-top-shapka').addEventListener('change', e => { state.showTopShapka = e.target.checked; persistAndSync(); });
+      document.getElementById('chk-bottom-shapka').addEventListener('change', e => { state.showBottomShapka = e.target.checked; persistAndSync(); });
+      document.getElementById('rng-bg-dim').addEventListener('input', e => {
+        state.bgDim = Number(e.target.value);
+        document.getElementById('lbl-bg-dim').textContent = `${state.bgDim}%`;
+        persistAndSync();
+      });
+      document.getElementById('inp-code').addEventListener('input', e => { state.code = e.target.value; persistAndSync(); });
+      document.getElementById('inp-eyebrow').addEventListener('input', e => { state.eyebrow = e.target.value; persistAndSync(); });
+      document.getElementById('inp-name').addEventListener('input', e => { state.name = e.target.value; persistAndSync(); });
+      document.getElementById('inp-viscosity').addEventListener('input', e => { state.viscosity = e.target.value; persistAndSync(); });
+      document.getElementById('inp-app-title').addEventListener('input', e => { state.approvalsTitle = e.target.value; persistAndSync(); });
+      document.getElementById('inp-app-source').addEventListener('input', e => { state.approvalsSource = e.target.value; persistAndSync(); });
+
+      document.getElementById('inp-approvals').addEventListener('input', e => {
+        state.approvals = e.target.value.split('|').map(part => {
+          const [k, ...rest] = part.split(':');
+          return { key: (k || '').trim(), value: rest.join(':').trim() };
+        }).filter(x => x.key || x.value);
+        persistAndSync();
+      });
+
+      document.getElementById('inp-oem').addEventListener('input', e => {
+        state.oemList = e.target.value.split(',').map(s => s.trim()).filter(Boolean);
+        persistAndSync();
+      });
+
+      document.getElementById('tab-cover').addEventListener('click', () => setPreviewTab('cover'));
+      document.getElementById('tab-specs').addEventListener('click', () => setPreviewTab('specs'));
+      document.getElementById('tab-props').addEventListener('click', () => setPreviewTab('props'));
+      document.getElementById('tab-verify').addEventListener('click', () => setPreviewTab('verify'));
+      document.getElementById('tab-cert').addEventListener('click', () => setPreviewTab('cert'));
+      document.getElementById('tab-about').addEventListener('click', () => setPreviewTab('about'));
+      document.querySelectorAll('.var-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePropsVariant = btn.dataset.var;
+          document.querySelectorAll('.var-btn').forEach(b => b.classList.toggle('active', b === btn));
+          syncPropsIframe();
+        });
+      });
+      document.querySelectorAll('[data-preview-tab]').forEach(btn => {
+        btn.addEventListener('click', () => setPreviewTab(btn.dataset.previewTab));
+      });
+
+      function triggerExport(format) {
+        if (activeTab === 'cover') setPreviewTab('specs');
+        statusEl.textContent = 'Рендер...';
+        if (activeTab === 'props' && iframeProps) {
+          const fname = `03_${activeProd.id}_props.${format}`;
+          iframeProps.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
+        } else if (activeTab === 'verify' && iframeVerify) {
+          const fname = `04_${activeProd.id}_verify.${format}`;
+          iframeVerify.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
+        } else if (activeTab === 'cert' && iframeCert) {
+          const fname = `07_${activeProd.id}_cert.${format}`;
+          iframeCert.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
+        } else if (activeTab === 'about' && iframeAbout) {
+          const fname = `08_${activeProd.id}_about.${format}`;
+          iframeAbout.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
+        } else {
+          const fname = `02_${activeProd.id}_specs.${format}`;
+          iframe.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
+        }
+      }
+
+      document.getElementById('btn-export-png').addEventListener('click', () => triggerExport('png'));
+      document.getElementById('btn-export-jpg').addEventListener('click', () => triggerExport('jpg'));
+
+      document.getElementById('btn-export-json').addEventListener('click', () => MannolCore.exportAllJson());
+      document.getElementById('inp-import-json').addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        MannolCore.importAllJson(f, (err, count) => {
+          if (!err) {
+            loadProduct(activeProd.id);
+            statusEl.textContent = `Импортировано: ${count}`;
+            setTimeout(() => { statusEl.textContent = ''; }, 2500);
+          }
+        });
+      });
+
+      window.addEventListener('message', ev => {
+        const msg = ev.data || {};
+        if (msg.type === 'MANNOL_SLIDE_READY') {
+          persistAndSync();
+          scaleIframe();
+        } else if (msg.type === 'MANNOL_EXPORT_DONE') {
+          statusEl.textContent = msg.ok ? `Сохранено: ${msg.filename}` : 'Ошибка экспорта';
+          setTimeout(() => { statusEl.textContent = ''; }, 3000);
+        }
+      });
+
+      populateProducts();
+      loadProduct(activeProd.id);
+    })();
+  </script>
+</body>
+</html>

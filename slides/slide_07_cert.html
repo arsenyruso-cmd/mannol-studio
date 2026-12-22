@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>MANNOL Studio — Слайд 07 (Сертификат дистрибьютора)</title>
+  <link rel="stylesheet" href="styles/tokens.css?v=8" />
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="js/products.js?v=8"></script>
+  <script src="js/core.js?v=8"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07090e;
+      overflow: hidden;
+      width: 1000px;
+      height: 1334px;
+    }
+
+    /* Unified corner SKU digits (identical across all slides) */
+    .sku-corner-chip {
+      position: absolute;
+      top: 60px;
+      right: 44px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      color: var(--mn-yellow);
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .content-stage {
+      position: relative;
+      z-index: 10;
+      width: 1000px;
+      height: 1334px;
+      padding: 184px 44px 184px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .content-stage.no-top { padding-top: 44px; }
+    .content-stage.no-bottom { padding-bottom: 44px; }
+
+    /* ── HEADER (matches Slides 02–04) ── */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-sub {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .hero-title {
+      display: inline-block;
+      width: max-content;
+      margin-top: -6px;
+      font-family: var(--font-display);
+      font-size: 50px;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--mn-white);
+      text-shadow: 0 5px 22px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    .hero-title .accent { color: var(--mn-yellow); }
+
+    .header-rule {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-rule-accent {
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .header-rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    /* ── DOCUMENT + PROOF SPLIT ── */
+    .cert-split {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 546px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .cert-frame {
+      position: relative;
+      height: 100%;
+      max-height: 775px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cert-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      border: 2px solid rgba(254, 204, 0, 0.75);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78), 0 0 30px rgba(254, 204, 0, 0.12);
+    }
+
+    /* Right Open Proof Column */
+    .proof-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      max-height: 740px;
+      padding: 6px 0;
+    }
+
+    .proof-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--mn-hairline);
+    }
+
+    .proof-item:first-child { padding-top: 0; }
+    .proof-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .proof-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .proof-num {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--mn-yellow);
+      line-height: 1;
+    }
+
+    .proof-label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .proof-val {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 28px;
+      line-height: 1.12;
+      color: var(--mn-white);
+    }
+
+    .proof-note {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.26;
+      color: #CDD8E7;
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-canvas" class="slide-canvas">
+    <div id="el-bg-scrim" class="bg-scrim" style="opacity: 0;"></div>
+
+    <div id="el-code" class="sku-corner-chip">7915</div>
+
+    <div id="content-stage" class="content-stage">
+      <header class="slide-header">
+        <div class="eyebrow-sub">Официальный дистрибьютор в РФ</div>
+        <h1 id="el-title" class="hero-title">СЕРТИФИКАТ <span class="accent">MANNOL</span></h1>
+        <div class="header-rule">
+          <div class="header-rule-accent"></div>
+          <div class="header-rule-line"></div>
+        </div>
+      </header>
+
+      <section class="cert-split">
+        <div class="cert-frame">
+          <img class="cert-img" src="../src/cert.webp" alt="Сертификат официального дистрибьютора MANNOL ООО ТД Русойл" />
+        </div>
+
+        <div class="proof-col">
+          <div class="proof-item">
+            <div class="proof-top">
+              <span class="proof-num">01</span>
+              <span class="proof-label">Дистрибьютор</span>
+            </div>
+            <span class="proof-val">ООО «ТД РУСОЙЛ»</span>
+            <span class="proof-note">ИНН 7204036921 • г. Тюмень</span>
+          </div>
+
+          <div class="proof-item">
+            <div class="proof-top">
+              <span class="proof-num">02</span>
+              <span class="proof-label">Бренды</span>
+            </div>
+            <span class="proof-val">MANNOL и SCT</span>
+            <span class="proof-note">Прямой контракт через представительство SCT Chemicals FZE</span>
+          </div>
+
+          <div class="proof-item">
+            <div class="proof-top">
+              <span class="proof-num">03</span>
+              <span class="proof-label">Срок действия</span>
+            </div>
+            <span class="proof-val">Весь 2026 год</span>
+            <span class="proof-note">Действителен с 01.01.2026 по 31.12.2026</span>
+          </div>
+
+          <div class="proof-item">
+            <div class="proof-top">
+              <span class="proof-num">04</span>
+              <span class="proof-label">Гарантия</span>
+            </div>
+            <span class="proof-val">100% оригинал</span>
+            <span class="proof-note">Декларация ЕАЭС и маркировка на каждой партии</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <img id="el-shapka-top" class="shapka-top" src="assets/top_shapka.png" alt="" />
+    <img id="el-shapka-bottom" class="shapka-bottom" src="assets/bottom_shapka.png" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const prodId = params.get('prod') || MannolCore.getLastProductId();
+      const prod = MannolProducts.getProductById(prodId);
+
+      function fitHeroTitle() {
+        const el = document.getElementById('el-title');
+        if (!el) return;
+        let size = 50;
+        el.style.fontSize = size + 'px';
+        while (el.getBoundingClientRect().width > 910 && size > 26) {
+          size -= 1;
+          el.style.fontSize = size + 'px';
+        }
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitHeroTitle);
+      }
+
+      function applyTheme(data) {
+        if (!data) return;
+        const canvas = document.getElementById('slide-canvas');
+        if (data.bgImg) canvas.style.backgroundImage = `url('${data.bgImg}')`;
+        const scrimEl = document.getElementById('el-bg-scrim');
+        if (scrimEl) scrimEl.style.opacity = String(Math.max(0, Math.min(100, Number(data.bgDim || 0))) / 100);
+        const cleanCode = String(data.code || '').replace(/^MN\s*/i, '').trim();
+        const codeEl = document.getElementById('el-code');
+        if (codeEl && cleanCode) codeEl.textContent = cleanCode;
+        fitHeroTitle();
+      }
+
+      applyTheme({ bgImg: prod.bgImg, bgDim: 0, code: prod.code });
+
+      window.addEventListener('message', async (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === 'MANNOL_SYNC_SLIDE' && msg.payload) {
+          applyTheme(msg.payload);
+        } else if (msg.type === 'MANNOL_EXPORT_SLIDE') {
+          try {
+            const el = document.getElementById('slide-canvas');
+            const fmt = msg.format || 'png';
+            const fname = msg.filename || `07_MANNOL_cert.${fmt}`;
+            await MannolCore.exportCanvas(el, fname, fmt);
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: true, filename: fname }, '*');
+          } catch (err) {
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: false, error: String(err) }, '*');
+          }
+        }
+      });
+
+      window.parent.postMessage({ type: 'MANNOL_SLIDE_READY', slide: 'cert' }, '*');
+    })();
+  </script>
+</body>
+</html>

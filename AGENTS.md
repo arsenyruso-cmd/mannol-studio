@@ -8,7 +8,7 @@ description: Production rules, asset lookup workflow, and Photoshop .jsx invaria
 - Work **one SKU / product line at a time** unless the user explicitly asks for a batch.
 - Keep `src/` as-is (Chrome downloads directly into `src/`; it is already in `.gitignore`). Never rename `src/` or commit heavy PNG/PSD/JPG assets to Git.
 - Save custom category backgrounds to `output/`, `.jsx` scripts to `psd/`, and exported covers to `final/` (transmission oils to `final/transmission_oils/`).
-- After finishing a `.jsx` script, always include ready-to-copy marketplace product titles at the end of the reply in the exact format: `Brand Title Viscosity Category, Type, Volume, Code` using only the numeric product code without `MN` prefix or volume suffix (e.g., `MANNOL MTF-4 75W-80 Масло трансмиссионное, Синтетическое, 1 л, 8104`; omit Viscosity if the product has no SAE grade, e.g., ATF). Put **each title in its own separate fenced code block** (` ```text `) so every volume has its own one-click copy button.
+- After finishing a `.jsx` script and running it in Photoshop, always include clickable `file://` links to each exported `.jpg` file in the final reply, followed by ready-to-copy marketplace product titles at the end of the reply in the exact format: `Brand Title Viscosity Category, Type, Volume, Code` using only the numeric product code without `MN` prefix or volume suffix (e.g., `MANNOL MTF-4 75W-80 Масло трансмиссионное, Синтетическое, 1 л, 8104`; omit Viscosity if the product has no SAE grade, e.g., ATF). Put **each title in its own separate fenced code block** (` ```text `) so every volume has its own one-click copy button.
 
 ## 2. Asset & Spec Verification (Mandatory Before Writing `.jsx`)
 1. **Fast CLI Primary (`scripts/fetch_mannol.py`)**: Run `python scripts/fetch_mannol.py <SKU> <volumes...>` (e.g., `python scripts/fetch_mannol.py MN8219 4 20`) to fetch official specs, fluid color, and 1040×1200 new-design front-view PNGs (`src/MN<code>_<vol>_F.png`) directly from `https://www.mannol.de/ru` in ~1 sec without opening a browser.
@@ -33,8 +33,8 @@ description: Production rules, asset lookup workflow, and Photoshop .jsx invaria
     - `Mineral` → `МИНЕРАЛЬНОЕ` (+ `ESTER` if `ESTER` badge is on the label)
     - **For transmission oils**, combine gearbox type directly into Line 2 whenever possible to keep a clean 2-line header: e.g., `СИНТЕТИЧЕСКОЕ ДЛЯ АКПП`, `СИНТЕТИЧЕСКОЕ ДЛЯ МКПП`, `ПОЛУСИНТЕТИКА ДЛЯ МКПП`, `МИНЕРАЛЬНОЕ ДЛЯ МКПП`, `СИНТЕТИЧЕСКОЕ ДЛЯ ВАРИАТОРОВ (CVT)`, `СИНТЕТИЧЕСКОЕ ДЛЯ КПП DSG / DCT`.
   - Line 3 (`8.5 pt`, `#4FC3F7`):
-    - Optional for motor oils (`ДЛЯ 2-T ДВИГАТЕЛЕЙ`, `ДЛЯ 4-T ДВИГАТЕЛЕЙ`, `+ МОЛИБДЕН (MoS2)`, etc.).
-    - Optional for transmission oils — use only when an extra OEM/special callout doesn't fit cleanly in Line 2 (e.g., `TOYOTA / LEXUS / AISIN AW` or `ДЛЯ ВОДНОЙ ТЕХНИКИ`).
+    - **Motor oils**: Always include Line 3 when the product has a specific OEM target (`HYUNDAI / KIA`, `FORD / VOLVO`, `RENAULT / NISSAN`, `PEUGEOT / CITROEN`, `OPEL / CHEVROLET / GM`, etc.), is for heavy trucks (`ДЛЯ ГРУЗОВЫХ АВТОМОБИЛЕЙ`), is 2T/4T (`ДЛЯ 2-T ДВИГАТЕЛЕЙ`, `ДЛЯ 4-T ДВИГАТЕЛЕЙ`), or has a key additive (`+ МОЛИБДЕН (MoS2)`, `+ КЕРАМИКА (h-BN)`). Omit (`null`) only for general-purpose passenger oils with no specific OEM or special callout.
+    - **Transmission oils**: Include Line 3 when an OEM/special callout doesn't fit cleanly in Line 2 (e.g., `TOYOTA / LEXUS / AISIN AW`, `HYUNDAI / KIA / MITSUBISHI`, `VW / AUDI / BMW / ZF`, `ДЛЯ ВОДНОЙ ТЕХНИКИ`, `ДЛЯ СЕЛЬХОЗТЕХНИКИ И ТРАКТОРОВ`).
   - Auto-fit width within `x: 24..976` (`MAX_HEADER_W = 952`), add subtle `Drop Shadow` (`Multiply`, 60%, 10 px), and vertically center the group between `y = 153` and `y = 345`.
 - **Volume Badge (`ОБЪЕМ`)**: Keep `V9_VOLUME_BADGE` ON and enable the matching volume text (`250 мл`, `420 мл`, `850 мл`, `950 мл`, `1 л`, `4 л`, `5 л`, `7 л`, `10 л`, `20 л`). (`850 мл` and `950 мл` reuse `PODIUM_1L` and the `1L` canister box.)
 - **Dynamic 2D-Adaptive Approvals (`V9_APPROVALS`)**:
@@ -58,7 +58,7 @@ description: Production rules, asset lookup workflow, and Photoshop .jsx invaria
   - Always keep `PODIUM_VERTICAL` ON alongside the active `PODIUM_<vol>` (`PODIUM_250ML`, `PODIUM_420ML`, `PODIUM_1L`, `PODIUM_4L`, `PODIUM_5L`, `PODIUM_7L`, `PODIUM_10L`, `PODIUM_20L`).
 
 ## 4. Photoshop `.jsx` Technical Guardrails
-- **Never auto-run Photoshop via COM** unless the user explicitly asks — write the `.jsx` script and let the user run it.
+- **Auto-run Photoshop via COM**: After creating a `.jsx` script, automatically run it in Photoshop via PowerShell COM (`(New-Object -ComObject Photoshop.Application).DoJavaScriptFile("<abs_path>")`) assuming `Mannol v9.psd` is open. No need to verify exported `.jpg` files afterwards. Keep `v9_engine.jsxinc` silent on success (no blocking completion `alert(...)`; keep error `alert` in `catch`).
 - **Shared engine**: Always use `#include "v9_engine.jsxinc"` so each SKU script (`psd/build_v9_mnXXXX.jsx`) is a compact ~30-line config calling `runV9Build(PRODUCT_CONFIG, VARIANTS, FINAL_DIR, "MNXXXX")`.
 - **Direct Canister Placement (`V9_CANISTER`) — NO `.psb` Smart Object**:
   - Hide legacy `КАНИСТРА` if present. Place canisters directly into group `V9_CANISTER` (positioned directly above `V9_PODIUMS`) using `fitLayerToBox` with `Math.max` scaling and bottom-center alignment to the exact pixel-measured `V9_CANISTER_BOXES`:

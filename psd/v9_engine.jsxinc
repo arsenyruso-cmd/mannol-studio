@@ -550,7 +550,7 @@ function runV9Build(cfg, variants, finalDir, skuCode) {
             placed.name = item.sku;
             placed.move(canGroup, ElementPlacement.INSIDE);
             fitLayerToBox(placed, V9_CANISTER_BOXES[item.boxKey]);
-            applyCanisterBottomShadow(doc, placed, item.boxKey !== "1L");
+            applyCanisterBottomShadow(doc, placed, false);
 
             var outPath = finalDir + "/" + item.sku + ".jpg";
             saveJpeg(doc, outPath);

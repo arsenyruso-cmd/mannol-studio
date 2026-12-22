@@ -3,7 +3,7 @@ app.bringToFront();
 #include "v9_engine.jsxinc"
 
 /*
- * Mannol v9 Cover Builder — MN7715 (Longlife 504/507 5W-30: 1L, 5L)
+ * Mannol v9 Cover Builder — MN7715 (Longlife 504/507 5W-30: 4L)
  * Run in Photoshop with "Mannol v9.psd" open:
  *   File -> Scripts -> Browse... -> psd/build_v9_mn7715.jsx
  */
@@ -28,8 +28,7 @@ var PRODUCT_CONFIG = {
 };
 
 var VARIANTS = [
-    { sku: "MN7715_1L", volText: "1 л", boxKey: "1L", podium: "PODIUM_1L", file: SRC_DIR + "/MN7715_1_F.png" },
-    { sku: "MN7715_5L", volText: "5 л", boxKey: "5L", podium: "PODIUM_5L", file: SRC_DIR + "/MN7715_5_F.png" }
+    { sku: "MN7715_4L", volText: "4 л", boxKey: "4L", podium: "PODIUM_4L", file: SRC_DIR + "/MN7715_4_F.png" }
 ];
 
 runV9Build(PRODUCT_CONFIG, VARIANTS, FINAL_DIR, "MN7715");

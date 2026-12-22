@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>MANNOL Studio — Слайд 04 (Проверка на оригинал)</title>
+  <link rel="stylesheet" href="styles/tokens.css?v=7" />
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="js/products.js?v=7"></script>
+  <script src="js/core.js?v=7"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07090e;
+      overflow: hidden;
+      width: 1000px;
+      height: 1334px;
+    }
+
+    /* Unified corner SKU digits (identical across all slides) */
+    .corner-tag {
+      position: absolute;
+      top: 60px;
+      right: 44px;
+      z-index: 60;
+      color: var(--mn-yellow);
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .content-stage {
+      position: relative;
+      z-index: 10;
+      width: 1000px;
+      height: 1334px;
+      padding: 184px 44px 182px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .content-stage.no-top { padding-top: 44px; }
+    .content-stage.no-bottom { padding-bottom: 44px; }
+
+    /* ── HEADER (unified across all slides) ── */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-sub {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .hero-title {
+      display: inline-block;
+      width: max-content;
+      margin-top: -6px;
+      font-family: var(--font-display);
+      font-size: 46px;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--mn-white);
+      text-shadow: 0 5px 22px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    .hero-title .accent { color: var(--mn-yellow); }
+
+    .header-rule {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-rule-accent {
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .header-rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    /* ── ARCHETYPE C: CALLOUT ANATOMY STAGE ── */
+    .anatomy-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      margin: 10px 0 12px 0;
+    }
+
+    /* Canister anchored on left-center so leader lines cleanly reach right column */
+    .canister-wrap {
+      position: absolute;
+      left: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 440px;
+      height: 590px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .canister-glow {
+      position: absolute;
+      width: 340px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 204, 0, 0.20) 0%, rgba(254, 204, 0, 0.04) 50%, transparent 72%);
+      filter: blur(20px);
+      z-index: 1;
+    }
+
+    .canister-photo {
+      position: relative;
+      z-index: 3;
+      height: 560px;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.82));
+    }
+
+    /* SVG Leader Lines Overlay */
+    .leaders-svg {
+      position: absolute;
+      inset: 0;
+      width: 912px;
+      height: 100%;
+      z-index: 10;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* Right-side Callout Stack */
+    .callouts-col {
+      position: absolute;
+      right: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 486px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 12;
+    }
+
+    .callout-item {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .callout-item:last-child { border-bottom: none; }
+
+    .callout-num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--mn-yellow);
+      line-height: 1.1;
+      padding-top: 2px;
+    }
+
+    .callout-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .callout-title {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 27px;
+      line-height: 1.1;
+      color: var(--mn-white);
+    }
+
+    .callout-desc {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 20.5px;
+      line-height: 1.25;
+      color: #CDD8E7;
+    }
+
+    /* ── BOTTOM OPEN TRUST STRIP: ЧЕСТНЫЙ ЗНАК (NO BOX) ── */
+    .trust-strip {
+      position: relative;
+      flex-shrink: 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .trust-strip::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .dm-icon {
+      width: 74px;
+      height: 74px;
+      padding: 8px;
+      border: 2px solid var(--mn-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(11, 15, 24, 0.6);
+    }
+
+    .trust-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trust-label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .trust-title {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 27px;
+      line-height: 1.12;
+      color: var(--mn-white);
+    }
+
+    .trust-sub {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.25;
+      color: #C8D3E3;
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-canvas" class="slide-canvas">
+    <div id="el-bg-scrim" class="bg-scrim" style="opacity: 0;"></div>
+
+    <div id="el-code" class="corner-tag">7915</div>
+
+    <div id="content-stage" class="content-stage">
+      <header class="slide-header">
+        <div class="eyebrow-sub">Защита от контрафакта</div>
+        <h1 class="hero-title">ПРОВЕРКА <span class="accent">ОРИГИНАЛА</span></h1>
+        <div class="header-rule">
+          <div class="header-rule-accent"></div>
+          <div class="header-rule-line"></div>
+        </div>
+      </header>
+
+      <!-- Callout Anatomy Stage -->
+      <section class="anatomy-stage">
+        <div class="canister-wrap">
+          <div class="canister-glow"></div>
+          <img id="el-canister" class="canister-photo" src="../src/MN7915_4_F.png" alt="MANNOL Original" />
+        </div>
+
+        <!-- Crisp SVG leader lines pointing to Cap, Texture, Label/QR, and Base/Distributor -->
+        <svg class="leaders-svg" viewBox="0 0 912 650" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 01 Cap & Data Matrix -->
+          <circle cx="110" cy="116" r="6" fill="#FECC00" />
+          <circle cx="110" cy="116" r="12" fill="none" stroke="#FECC00" stroke-width="1.8" opacity="0.55" />
+          <polyline points="122,116 320,116 365,68 416,68" fill="none" stroke="#FECC00" stroke-width="2" opacity="0.85" />
+
+          <!-- 02 Embossed handle/body texture -->
+          <circle cx="336" cy="242" r="6" fill="#FECC00" />
+          <circle cx="336" cy="242" r="12" fill="none" stroke="#FECC00" stroke-width="1.8" opacity="0.55" />
+          <polyline points="348,242 376,242 394,224 416,224" fill="none" stroke="#FECC00" stroke-width="2" opacity="0.85" />
+
+          <!-- 03 Label & ESTER / QR -->
+          <circle cx="242" cy="410" r="6" fill="#FECC00" />
+          <circle cx="242" cy="410" r="12" fill="none" stroke="#FECC00" stroke-width="1.8" opacity="0.55" />
+          <polyline points="254,410 365,410 390,390 416,390" fill="none" stroke="#FECC00" stroke-width="2" opacity="0.85" />
+
+          <!-- 04 Batch / Official Distributor -->
+          <circle cx="235" cy="548" r="6" fill="#4FC3F7" />
+          <circle cx="235" cy="548" r="12" fill="none" stroke="#4FC3F7" stroke-width="1.8" opacity="0.55" />
+          <polyline points="247,548 416,548" fill="none" stroke="#4FC3F7" stroke-width="2" opacity="0.85" />
+        </svg>
+
+        <div class="callouts-col">
+          <div class="callout-item">
+            <span class="callout-num">01</span>
+            <div class="callout-body">
+              <span class="callout-title">Крышка и пломба</span>
+              <span class="callout-desc">Контрольное кольцо вскрытия, защитная фольга и код Data Matrix сверху</span>
+            </div>
+          </div>
+
+          <div class="callout-item">
+            <span class="callout-num">02</span>
+            <div class="callout-body">
+              <span class="callout-title">Рельефный корпус</span>
+              <span class="callout-desc">Фирменное диагональное тиснение и мерная шкала на торце канистры</span>
+            </div>
+          </div>
+
+          <div class="callout-item">
+            <span class="callout-num">03</span>
+            <div class="callout-body">
+              <span class="callout-title">Этикетка и QR-код</span>
+              <span class="callout-desc">Чёткая полиграфия без подтёков, QR-код на официальный каталог</span>
+            </div>
+          </div>
+
+          <div class="callout-item">
+            <span class="callout-num" style="color: var(--mn-blue);">04</span>
+            <div class="callout-body">
+              <span class="callout-title">Маркировка партии</span>
+              <span class="callout-desc">Лазерный батч-код и дата розлива + прямая поставка ТД «Русойл»</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Open Trust Strip -->
+      <footer class="trust-strip">
+        <div class="dm-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="54" height="54" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="4" height="36" fill="#FECC00"/>
+            <rect x="2" y="34" width="36" height="4" fill="#FECC00"/>
+            <rect x="10" y="2" width="4" height="4"/><rect x="18" y="2" width="4" height="4"/><rect x="26" y="2" width="4" height="4"/><rect x="34" y="2" width="4" height="4"/>
+            <rect x="34" y="10" width="4" height="4"/><rect x="34" y="18" width="4" height="4"/><rect x="34" y="26" width="4" height="4"/>
+            <rect x="10" y="10" width="8" height="4"/><rect x="22" y="10" width="4" height="8"/><rect x="10" y="18" width="4" height="8"/>
+            <rect x="18" y="18" width="8" height="4"/><rect x="26" y="22" width="4" height="8"/><rect x="14" y="26" width="8" height="4"/>
+          </svg>
+        </div>
+        <div class="trust-text">
+          <span class="trust-label">Национальная система маркировки</span>
+          <span class="trust-title">Проверка подлинности по коду Data Matrix</span>
+          <span class="trust-sub">Отсканируйте код маркировки на крышке — сразу видны производитель, партия и статус товара</span>
+        </div>
+      </footer>
+    </div>
+
+    <img id="el-shapka-top" class="shapka-top" src="assets/top_shapka.png" alt="" />
+    <img id="el-shapka-bottom" class="shapka-bottom" src="assets/bottom_shapka.png" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const prodId = params.get('prod') || MannolCore.getLastProductId();
+      const prod = MannolProducts.getProductById(prodId);
+
+      function applyTheme(data) {
+        if (!data) return;
+        const canvas = document.getElementById('slide-canvas');
+        if (data.bgImg) canvas.style.backgroundImage = `url('${data.bgImg}')`;
+        const scrimEl = document.getElementById('el-bg-scrim');
+        if (scrimEl) scrimEl.style.opacity = String(Math.max(0, Math.min(100, Number(data.bgDim || 0))) / 100);
+        const cleanCode = String(data.code || '').replace(/^MN\s*/i, '').trim();
+        const codeEl = document.getElementById('el-code');
+        if (codeEl && cleanCode) codeEl.textContent = cleanCode;
+      }
+
+      applyTheme({ bgImg: prod.bgImg, bgDim: 0, code: prod.code });
+
+      window.addEventListener('message', async (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === 'MANNOL_SYNC_SLIDE' && msg.payload) {
+          applyTheme(msg.payload);
+        } else if (msg.type === 'MANNOL_EXPORT_SLIDE') {
+          try {
+            const el = document.getElementById('slide-canvas');
+            const fmt = msg.format || 'png';
+            const fname = msg.filename || `04_MANNOL_verify.${fmt}`;
+            await MannolCore.exportCanvas(el, fname, fmt);
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: true, filename: fname }, '*');
+          } catch (err) {
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: false, error: String(err) }, '*');
+          }
+        }
+      });
+
+      window.parent.postMessage({ type: 'MANNOL_SLIDE_READY', slide: 'verify' }, '*');
+    })();
+  </script>
+</body>
+</html>

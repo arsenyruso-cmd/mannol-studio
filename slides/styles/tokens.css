@@ -1,0 +1,109 @@
+/* MANNOL Infographic Studio — Original Design System Tokens (1000x1334, 3:4) */
+
+@font-face {
+  font-family: 'Plateia';
+  src: url('../assets/fonts/Plateia-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'DINPro';
+  src: url('../assets/fonts/DINPro-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'DINPro';
+  src: url('../assets/fonts/DINPro-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'DINPro';
+  src: url('../assets/fonts/DINPro-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'DINPro';
+  src: url('../assets/fonts/DINPro-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --canvas-w: 1000px;
+  --canvas-h: 1334px;
+
+  /* Core MANNOL Palette (inherited from Mannol v9.psd) */
+  --bg-deep: #090C12;
+  --bg-navy: #121A2B;
+  --bg-steel: #1A2233;
+  --mn-yellow: #FECC00;
+  --mn-yellow-dim: rgba(254, 204, 0, 0.22);
+  --mn-blue: #4FC3F7;
+  --mn-white: #FFFFFF;
+  --mn-text-muted: #C8D3E3;
+  --mn-text-dim: #7E8CA3;
+  --mn-hairline: rgba(255, 255, 255, 0.14);
+  --mn-hairline-strong: rgba(255, 255, 255, 0.24);
+
+  /* Typography */
+  --font-display: 'Plateia', sans-serif;
+  --font-body: 'DINPro', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.slide-canvas {
+  position: relative;
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  background-image: url('../assets/bg_car_yellow.jpg');
+  background-size: 1000px 1334px;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: var(--font-body);
+  color: var(--mn-white);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Subtle directional readability scrim preserving DTM car / gearbox & halftone dots */
+.bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 11, 16, 0.72) 0%, rgba(8, 11, 16, 0.40) 56%, rgba(8, 11, 16, 0.12) 100%),
+    linear-gradient(180deg, rgba(8, 11, 16, 0.28) 0%, rgba(8, 11, 16, 0.10) 40%, rgba(8, 11, 16, 0.25) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Official Mannol v9 Top & Bottom Shapka Overlays */
+.shapka-top,
+.shapka-bottom {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1000px;
+  height: 1334px;
+  pointer-events: none;
+  z-index: 50;
+}
+.shapka-hidden {
+  display: none !important;
+}

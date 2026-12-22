@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>MANNOL Studio — Слайд 02 (Назначение и спецификации)</title>
+  <link rel="stylesheet" href="styles/tokens.css?v=3" />
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="js/products.js?v=3"></script>
+  <script src="js/core.js?v=3"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07090e;
+      overflow: hidden;
+      width: 1000px;
+      height: 1334px;
+    }
+
+    /* Top-right SKU digits — unified symmetrical corner margin (60px / 44px) */
+    .sku-corner-chip {
+      position: absolute;
+      top: 60px;
+      right: 44px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      color: var(--mn-yellow);
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Bottom-left transparent ESTER logo */
+    .ester-corner-badge {
+      position: absolute;
+      left: 44px;
+      bottom: 80px;
+      width: 210px;
+      z-index: 60;
+      display: none;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.75));
+    }
+
+    .ester-corner-badge img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ester-corner-badge.visible {
+      display: block;
+    }
+
+    .content-stage {
+      position: relative;
+      z-index: 10;
+      width: 1000px;
+      height: 1334px;
+      padding: 184px 44px 186px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .content-stage.no-top { padding-top: 44px; }
+    .content-stage.no-bottom { padding-bottom: 44px; }
+
+    /* ── LAYER 1: EDITORIAL HEADER ── */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-sub {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .hero-title {
+      display: inline-block;
+      width: max-content;
+      margin-top: -6px;
+      font-family: var(--font-display);
+      font-size: 56px;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--mn-white);
+      text-shadow: 0 5px 22px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    .hero-title .accent { color: var(--mn-yellow); }
+
+    .header-rule {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-rule-accent {
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .header-rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    /* ── MIDDLE ASYMMETRIC SPLIT ── */
+    .main-split {
+      display: grid;
+      grid-template-columns: 548px 364px;
+      gap: 0;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* When OEM is present, keep middle split compact so bottom OEM band breathes generously */
+    .content-stage.has-oem .main-split {
+      flex: 0 0 auto;
+      min-height: 390px;
+    }
+
+    .content-stage.wide-canister .main-split {
+      grid-template-columns: 520px 392px;
+    }
+
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 14px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--mn-hairline);
+      align-items: start;
+    }
+
+    .content-stage.has-oem .spec-row {
+      padding: 14px 0;
+    }
+
+    .spec-row:first-child { padding-top: 4px; }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 4px; }
+
+    .spec-num-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 5px;
+    }
+
+    .spec-num {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--mn-yellow);
+      line-height: 1;
+    }
+
+    .spec-tick {
+      margin-top: 9px;
+      width: 24px;
+      height: 3px;
+      background: rgba(254, 204, 0, 0.5);
+    }
+
+    .spec-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .spec-label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+      line-height: 1.15;
+    }
+
+    .spec-value {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 37px;
+      line-height: 1.1;
+      color: var(--mn-white);
+      letter-spacing: -0.01em;
+    }
+
+    .content-stage.has-oem .spec-value {
+      font-size: 35px;
+    }
+
+    .spec-note {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.28;
+      color: var(--mn-text-muted);
+      margin-top: 3px;
+    }
+
+    /* Visual Anchor: Back Canister Stage */
+    .visual-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .canister-glow {
+      position: absolute;
+      width: 310px;
+      height: 410px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 204, 0, 0.22) 0%, rgba(254, 204, 0, 0.05) 48%, transparent 72%);
+      filter: blur(18px);
+      z-index: 1;
+      transform: translateX(10px);
+    }
+
+    .canister-img {
+      position: relative;
+      z-index: 3;
+      height: 550px;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.78));
+      transform: translateX(10px);
+    }
+
+    .content-stage.has-oem .canister-img {
+      height: 430px;
+    }
+
+    .content-stage.wide-canister .canister-img {
+      height: 425px;
+      transform: translateX(10px);
+    }
+
+    /* ── BOTTOM PROOF BAND (OPEN EDITORIAL LAYOUT — NO BOX) ── */
+    .approvals-band {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 0 4px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .approvals-band::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    /* Expand smoothly into freed canvas space when OEM list is present */
+    .content-stage.has-oem .approvals-band {
+      flex: 1;
+      justify-content: space-between;
+      padding: 20px 0 4px 0;
+    }
+
+    .approvals-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .approvals-heading {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mn-text-muted);
+    }
+
+    .approvals-source {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      color: var(--mn-blue);
+    }
+
+    .approvals-grid {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .approval-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 24px;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .approval-col:first-child { padding-left: 0; }
+    .approval-col:last-child { border-right: none; padding-right: 0; }
+
+    .approval-key {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--mn-yellow);
+      letter-spacing: 0.06em;
+    }
+
+    .approval-val {
+      font-family: var(--font-display);
+      font-size: 40px;
+      line-height: 1.05;
+      color: var(--mn-white);
+      letter-spacing: 0.01em;
+    }
+
+    .content-stage.has-oem .approval-val {
+      font-size: 36px;
+    }
+
+    /* Structured Adaptive 2-Column OEM Grid */
+    .oem-section {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .oem-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px 26px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.24;
+      color: #E8EFF9;
+    }
+
+    .oem-grid.dense {
+      gap: 10px 22px;
+      font-size: 20.5px;
+    }
+
+    .oem-item {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .oem-item.span-full {
+      grid-column: 1 / -1;
+    }
+
+    .oem-bullet {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--mn-yellow);
+      flex-shrink: 0;
+      transform: translateY(-3px);
+    }
+
+    .oem-brand {
+      color: var(--mn-blue);
+      font-weight: 900;
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-canvas" class="slide-canvas">
+    <div id="el-bg-scrim" class="bg-scrim" style="opacity: 0;"></div>
+
+    <!-- Top-right SKU Badge -->
+    <div id="el-code" class="sku-corner-chip">MN 7915</div>
+
+    <div id="content-stage" class="content-stage">
+      <header class="slide-header">
+        <div id="el-eyebrow" class="eyebrow-sub">Назначение и спецификации</div>
+        <h1 id="el-title" class="hero-title">EXTREME <span class="accent">5W-40</span></h1>
+        <div class="header-rule">
+          <div class="header-rule-accent"></div>
+          <div class="header-rule-line"></div>
+        </div>
+      </header>
+
+      <section class="main-split">
+        <div id="el-spec-list" class="spec-list"></div>
+
+        <div class="visual-stage">
+          <div class="canister-glow"></div>
+          <img id="el-canister" class="canister-img" src="../src/MN7915_4_B.png" alt="MANNOL Back" />
+        </div>
+      </section>
+
+      <footer class="approvals-band">
+        <div class="approvals-header-wrap">
+          <div class="approvals-top">
+            <span id="el-approvals-title" class="approvals-heading">Спецификации и допуски OEM</span>
+            <span id="el-approvals-source" class="approvals-source">SCT ESTER TECHNOLOGY</span>
+          </div>
+          <div id="el-approvals-grid" class="approvals-grid"></div>
+        </div>
+        <div id="el-oem-section" class="oem-section" style="display:none;">
+          <div id="el-oem-grid" class="oem-grid"></div>
+        </div>
+      </footer>
+    </div>
+
+    <img id="el-shapka-top" class="shapka-top" src="assets/top_shapka.png" alt="" />
+    <img id="el-shapka-bottom" class="shapka-bottom" src="assets/bottom_shapka.png" alt="" />
+
+    <!-- Bottom-left Official ESTER Logo -->
+    <div id="el-ester-badge" class="ester-corner-badge" aria-label="ESTER">
+      <img src="assets/ester_logo.png" alt="ESTER" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const esc = MannolCore.escapeHtml;
+
+      function fitHeroTitle() {
+        const el = document.getElementById('el-title');
+        if (!el) return;
+        let size = 56;
+        el.style.fontSize = size + 'px';
+        while (el.getBoundingClientRect().width > 910 && size > 28) {
+          size -= 1;
+          el.style.fontSize = size + 'px';
+        }
+      }
+
+      function formatOemItem(text) {
+        const parts = String(text).trim().split(/\s+/);
+        if (parts.length <= 1) return esc(text);
+        const brand = parts[0];
+        const rest = parts.slice(1).join(' ');
+        return `<span class="oem-brand">${esc(brand)}</span> ${esc(rest)}`;
+      }
+
+      function renderSlide(data) {
+        if (!data) return;
+        const canvas = document.getElementById('slide-canvas');
+        const stage = document.getElementById('content-stage');
+
+        if (data.bgImg) {
+          canvas.style.backgroundImage = `url('${data.bgImg}')`;
+        }
+
+        const scrimEl = document.getElementById('el-bg-scrim');
+        if (scrimEl) {
+          const dim = Number(data.bgDim || 0);
+          scrimEl.style.opacity = String(Math.max(0, Math.min(100, dim)) / 100);
+        }
+
+        const oems = Array.isArray(data.oemList) ? data.oemList.filter(Boolean) : [];
+        const hasOem = oems.length > 0;
+
+        const showTop = data.showTopShapka !== false;
+        const showBottom = data.showBottomShapka !== false;
+        document.getElementById('el-shapka-top').classList.toggle('shapka-hidden', !showTop);
+        document.getElementById('el-shapka-bottom').classList.toggle('shapka-hidden', !showBottom);
+        stage.classList.toggle('no-top', !showTop);
+        stage.classList.toggle('no-bottom', !showBottom);
+        stage.classList.toggle('has-oem', hasOem);
+        stage.classList.toggle('wide-canister', Boolean(data.canisterWide));
+
+        const codeEl = document.getElementById('el-code');
+        const cleanCode = String(data.code || '').replace(/^MN\s*/i, '').trim();
+        codeEl.textContent = cleanCode;
+        codeEl.style.display = cleanCode ? 'inline-flex' : 'none';
+
+        const esterEl = document.getElementById('el-ester-badge');
+        if (esterEl) {
+          esterEl.classList.toggle('visible', Boolean(data.isEster));
+        }
+
+        document.getElementById('el-eyebrow').textContent = data.eyebrow || '';
+
+        const viscHtml = data.viscosity ? ` <span class="accent">${esc(data.viscosity)}</span>` : '';
+        document.getElementById('el-title').innerHTML = `${esc(data.name || '')}${viscHtml}`;
+        fitHeroTitle();
+
+        const canisterEl = document.getElementById('el-canister');
+        if (data.canisterImg && canisterEl.getAttribute('src') !== data.canisterImg) {
+          canisterEl.src = data.canisterImg;
+        }
+
+        const rows = Array.isArray(data.rows) ? data.rows.filter(r => r.label || r.value) : [];
+        document.getElementById('el-spec-list').innerHTML = rows.map((r, i) => `
+          <div class="spec-row">
+            <div class="spec-num-col">
+              <span class="spec-num">${String(i + 1).padStart(2, '0')}</span>
+              <span class="spec-tick"></span>
+            </div>
+            <div class="spec-body">
+              <span class="spec-label">${esc(r.label)}</span>
+              <span class="spec-value">${esc(r.value)}</span>
+              ${r.note && r.note.trim() ? `<span class="spec-note">${esc(r.note)}</span>` : ''}
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('el-approvals-title').textContent = data.approvalsTitle || 'Официальные спецификации';
+        const srcEl = document.getElementById('el-approvals-source');
+        if (data.isEster) {
+          srcEl.textContent = '';
+          srcEl.style.display = 'none';
+        } else {
+          srcEl.textContent = data.approvalsSource || '';
+          srcEl.style.display = srcEl.textContent ? 'inline' : 'none';
+        }
+
+        const approvals = Array.isArray(data.approvals) ? data.approvals : [];
+        document.getElementById('el-approvals-grid').innerHTML = approvals.map(a => `
+          <div class="approval-col">
+            <span class="approval-key">${esc(a.key)}</span>
+            <span class="approval-val">${esc(a.value)}</span>
+          </div>
+        `).join('');
+
+        const oemSec = document.getElementById('el-oem-section');
+        const oemGrid = document.getElementById('el-oem-grid');
+        if (hasOem) {
+          oemSec.style.display = 'flex';
+          const isDense = oems.length > 8 || oems.join(' ').length > 210;
+          oemGrid.classList.toggle('dense', isDense);
+          oemGrid.innerHTML = oems.map(o => {
+            const spanClass = String(o).length > 38 ? ' span-full' : '';
+            return `<div class="oem-item${spanClass}"><span class="oem-bullet"></span><span>${formatOemItem(o)}</span></div>`;
+          }).join('');
+        } else {
+          oemSec.style.display = 'none';
+        }
+      }
+
+      const prodId = new URLSearchParams(location.search).get('prod') || MannolCore.getLastProductId();
+      const prod = MannolProducts.getProductById(prodId);
+      const saved = MannolCore.loadSlideState(prod.id, 'specs', {
+        code: prod.code,
+        name: prod.name,
+        viscosity: prod.viscosity,
+        isEster: prod.isEster,
+        canisterImg: prod.canisterImg,
+        canisterWide: prod.canisterWide,
+        bgImg: prod.bgImg,
+        ...prod.specs
+      });
+      renderSlide(saved);
+
+      window.addEventListener('message', async (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === 'MANNOL_SYNC_SLIDE' && msg.payload) {
+          renderSlide(msg.payload);
+        } else if (msg.type === 'MANNOL_EXPORT_SLIDE') {
+          try {
+            const el = document.getElementById('slide-canvas');
+            const fmt = msg.format || 'png';
+            const fname = msg.filename || `02_${prod.id}_specs.${fmt}`;
+            await MannolCore.exportCanvas(el, fname, fmt);
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: true, filename: fname }, '*');
+          } catch (err) {
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: false, error: String(err) }, '*');
+          }
+        }
+      });
+
+      window.parent.postMessage({ type: 'MANNOL_SLIDE_READY', slide: 'specs' }, '*');
+    })();
+  </script>
+</body>
+</html>

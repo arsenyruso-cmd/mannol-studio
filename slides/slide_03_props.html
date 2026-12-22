@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>MANNOL Studio — Слайд 03 (Преимущества и ФХХ)</title>
+  <link rel="stylesheet" href="styles/tokens.css?v=6" />
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="js/products.js?v=6"></script>
+  <script src="js/core.js?v=6"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07090e;
+      overflow: hidden;
+      width: 1000px;
+      height: 1334px;
+    }
+
+    /* Unified corner SKU digits & ESTER logo (identical to Slide 02) */
+    .sku-corner-chip {
+      position: absolute;
+      top: 60px;
+      right: 44px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      color: var(--mn-yellow);
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .ester-corner-badge {
+      position: absolute;
+      left: 44px;
+      bottom: 80px;
+      width: 210px;
+      z-index: 60;
+      display: none;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.75));
+    }
+    .ester-corner-badge img { width: 100%; height: auto; display: block; }
+    .ester-corner-badge.visible { display: block; }
+
+    .content-stage {
+      position: relative;
+      z-index: 10;
+      width: 1000px;
+      height: 1334px;
+      padding: 184px 44px 184px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .content-stage.no-top { padding-top: 44px; }
+    .content-stage.no-bottom { padding-bottom: 44px; }
+
+    /* ── HEADER (matches Slide 02) ── */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-sub {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .hero-title {
+      display: inline-block;
+      width: max-content;
+      margin-top: -6px;
+      font-family: var(--font-display);
+      font-size: 56px;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--mn-white);
+      text-shadow: 0 5px 22px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    .hero-title .accent { color: var(--mn-yellow); }
+
+    .header-rule {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-rule-accent {
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .header-rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    /* ── SHARED KPI TYPOGRAPHY ── */
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 52px;
+      line-height: 0.95;
+      color: var(--mn-white);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 5px 20px rgba(0, 0, 0, 0.75);
+      white-space: nowrap;
+    }
+    .kpi-val.cold { color: var(--mn-blue); }
+    .kpi-val.hot { color: var(--mn-yellow); }
+    .kpi-val .deg { font-size: 0.78em; margin-left: 2px; letter-spacing: 0; }
+
+    .kpi-label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1.18;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mn-text-muted);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       VARIANT A: 3 ENGINEERING KPI COLUMNS (NO REDUNDANT LIST)
+       ═══════════════════════════════════════════════════ */
+    .var-a-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 18px 0;
+      flex-shrink: 0;
+    }
+    .var-a-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0 26px;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .var-a-col:first-child { padding-left: 0; }
+    .var-a-col:last-child { border-right: none; padding-right: 0; }
+    .var-a-col .kpi-val { font-size: 56px; }
+    .var-a-proof {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.3;
+      color: #E2EAF5;
+      margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       VARIANT B: KPI STRIP + 2x2 CROSSHAIR BENEFIT GRID
+       ═══════════════════════════════════════════════════ */
+    .var-b-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 4px 0 8px 0;
+      flex-shrink: 0;
+    }
+    .var-b-kpis .kpi-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 26px;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .var-b-kpis .kpi-col:first-child { padding-left: 0; }
+    .var-b-kpis .kpi-col:last-child { border-right: none; padding-right: 0; }
+    .var-b-kpis .kpi-val { font-size: 48px; }
+
+    .var-b-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    .var-b-cell {
+      padding: 18px 22px 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .var-b-cell:nth-child(even) {
+      padding-left: 26px;
+      padding-right: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .var-b-cell:nth-child(3),
+    .var-b-cell:nth-child(4) {
+      border-bottom: none;
+    }
+    .var-b-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .var-b-num {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--mn-yellow);
+    }
+    .var-b-title {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 26px;
+      line-height: 1.1;
+      color: var(--mn-white);
+    }
+    .var-b-desc {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 20.5px;
+      line-height: 1.24;
+      color: #C8D3E3;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       VARIANT C: ASYMMETRIC 60/40 (KPI STACK LEFT + ESTER PANEL RIGHT)
+       ═══════════════════════════════════════════════════ */
+    .var-c-split {
+      display: grid;
+      grid-template-columns: 540px 1fr;
+      gap: 30px;
+      align-items: stretch;
+      flex-shrink: 0;
+    }
+    .var-c-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .var-c-row {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .var-c-row:first-child { padding-top: 4px; }
+    .var-c-row:last-child { border-bottom: none; padding-bottom: 4px; }
+    .var-c-row .kpi-val { font-size: 44px; }
+    .var-c-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .var-c-title {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 25px;
+      line-height: 1.1;
+      color: var(--mn-white);
+    }
+    .var-c-sub {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 19.5px;
+      line-height: 1.22;
+      color: #C8D3E3;
+    }
+
+    .var-c-right {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 24px 22px 24px;
+      background: linear-gradient(150deg, rgba(20, 29, 46, 0.86) 0%, rgba(10, 14, 22, 0.92) 100%);
+      border: 1px solid rgba(254, 204, 0, 0.35);
+      border-top: 4px solid var(--mn-yellow);
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+    }
+    .var-c-ester-img {
+      width: 175px;
+      height: auto;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .var-c-tech-label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+      margin-bottom: 12px;
+    }
+    .var-c-points {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .var-c-pt {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1.22;
+      color: #E8EFF9;
+    }
+    .var-c-pt::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--mn-yellow);
+      flex-shrink: 0;
+      transform: translateY(-3px);
+    }
+
+    /* ── TRANSPARENT TECHNICAL TDS TABLE (SHARED ACROSS A / B / C) ── */
+    .tds-section {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tds-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 3px solid var(--mn-yellow);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+    }
+
+    .tds-table thead th {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+      padding: 13px 0;
+      background: transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.26);
+      text-align: left;
+    }
+
+    .tds-table thead th:last-child {
+      text-align: right;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      padding-left: 22px;
+      width: 240px;
+    }
+
+    .tds-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .tds-table tbody tr:last-child { border-bottom: none; }
+
+    .tds-table tbody td {
+      padding: 14px 0;
+      vertical-align: middle;
+    }
+
+    /* Variant A has more room -> even taller, airier table rows */
+    .content-stage.mode-a .tds-table tbody td {
+      padding: 19px 0;
+    }
+    .content-stage.mode-a .tds-name { font-size: 25px; }
+    .content-stage.mode-a .tds-val { font-size: 28px; }
+
+    .tds-name {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 23px;
+      line-height: 1.15;
+      color: #E6EEF8;
+      padding-right: 18px;
+    }
+
+    .tds-val-cell {
+      text-align: right;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      padding-left: 22px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tds-val {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 26px;
+      color: var(--mn-white);
+    }
+
+    .tds-unit {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--mn-blue);
+      margin-left: 7px;
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-canvas" class="slide-canvas">
+    <div id="el-bg-scrim" class="bg-scrim" style="opacity: 0;"></div>
+
+    <div id="el-code" class="sku-corner-chip">7915</div>
+
+    <div id="content-stage" class="content-stage">
+      <header class="slide-header">
+        <div id="el-eyebrow" class="eyebrow-sub">Преимущества и характеристики</div>
+        <h1 id="el-title" class="hero-title">EXTREME <span class="accent">5W-40</span></h1>
+        <div class="header-rule">
+          <div class="header-rule-accent"></div>
+          <div class="header-rule-line"></div>
+        </div>
+      </header>
+
+      <!-- Dynamic Middle Zone (Variant A / B / C) -->
+      <div id="el-middle-zone" style="display:contents;"></div>
+
+      <!-- Transparent Technical TDS Table -->
+      <footer class="tds-section">
+        <table class="tds-table">
+          <thead>
+            <tr>
+              <th>Физико-химические показатели (TDS)</th>
+              <th>Значение</th>
+            </tr>
+          </thead>
+          <tbody id="el-tds-body"></tbody>
+        </table>
+      </footer>
+    </div>
+
+    <img id="el-shapka-top" class="shapka-top" src="assets/top_shapka.png" alt="" />
+    <img id="el-shapka-bottom" class="shapka-bottom" src="assets/bottom_shapka.png" alt="" />
+
+    <div id="el-ester-badge" class="ester-corner-badge" aria-label="ESTER">
+      <img src="assets/ester_logo.png" alt="ESTER" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const esc = MannolCore.escapeHtml;
+      const params = new URLSearchParams(location.search);
+
+      function fmtVal(v) {
+        return esc(v).replace(/\s*°C/g, '<span class="deg">°C</span>');
+      }
+
+      function fitHeroTitle() {
+        const el = document.getElementById('el-title');
+        if (!el) return;
+        let size = 56;
+        el.style.fontSize = size + 'px';
+        while (el.getBoundingClientRect().width > 910 && size > 28) {
+          size -= 1;
+          el.style.fontSize = size + 'px';
+        }
+      }
+
+      function renderSlide(data) {
+        if (!data) return;
+        const variant = (data.variant || params.get('variant') || 'a').toLowerCase();
+        const canvas = document.getElementById('slide-canvas');
+        const stage = document.getElementById('content-stage');
+
+        if (data.bgImg) canvas.style.backgroundImage = `url('${data.bgImg}')`;
+        const scrimEl = document.getElementById('el-bg-scrim');
+        if (scrimEl) scrimEl.style.opacity = String(Math.max(0, Math.min(100, Number(data.bgDim || 0))) / 100);
+
+        const showTop = data.showTopShapka !== false;
+        const showBottom = data.showBottomShapka !== false;
+        document.getElementById('el-shapka-top').classList.toggle('shapka-hidden', !showTop);
+        document.getElementById('el-shapka-bottom').classList.toggle('shapka-hidden', !showBottom);
+        stage.classList.toggle('no-top', !showTop);
+        stage.classList.toggle('no-bottom', !showBottom);
+        stage.classList.remove('mode-a', 'mode-b', 'mode-c');
+        stage.classList.add('mode-' + variant);
+
+        const cleanCode = String(data.code || '').replace(/^MN\s*/i, '').trim();
+        const codeEl = document.getElementById('el-code');
+        codeEl.textContent = cleanCode;
+        codeEl.style.display = cleanCode ? 'inline-flex' : 'none';
+
+        document.getElementById('el-ester-badge').classList.toggle('visible', Boolean(data.isEster));
+        document.getElementById('el-eyebrow').textContent = data.eyebrow || 'Преимущества и характеристики';
+
+        const viscHtml = data.viscosity ? ` <span class="accent">${esc(data.viscosity)}</span>` : '';
+        document.getElementById('el-title').innerHTML = `${esc(data.name || '')}${viscHtml}`;
+        fitHeroTitle();
+
+        const kpis = Array.isArray(data.kpis) ? data.kpis : [];
+        const mid = document.getElementById('el-middle-zone');
+
+        if (variant === 'a') {
+          const proofs = [
+            'Лёгкий холодный пуск и быстрая прокачка зимой',
+            'Низкий угар и стабильность в жару и на трассе',
+            'Чистота мотора при топливе до 500 ppm серы'
+          ];
+          mid.innerHTML = `
+            <section class="var-a-kpis">
+              ${kpis.map((k, i) => `
+                <div class="var-a-col">
+                  <span class="kpi-val ${esc(k.tone || '')}">${fmtVal(k.value)}</span>
+                  <span class="kpi-label">${esc(k.label)}</span>
+                  <span class="var-a-proof">${esc(k.proof || proofs[i] || '')}</span>
+                </div>
+              `).join('')}
+            </section>
+          `;
+        } else if (variant === 'b') {
+          const gridItems = data.grid4 || [
+            { title: 'Плёнка ESTER', desc: 'Защита от износа при пуске и в режиме Start-Stop' },
+            { title: 'Город и трасса', desc: 'Стабильная вязкость при высоких нагрузках и в жару' },
+            { title: 'Топливо до 500 ppm', desc: 'Запас TBN нейтрализует сернистые кислоты' },
+            { title: 'Интервал Long Life', desc: 'Высокая стойкость к окислению и отложениям' }
+          ];
+          mid.innerHTML = `
+            <section class="var-b-kpis">
+              ${kpis.map(k => `
+                <div class="kpi-col">
+                  <span class="kpi-val ${esc(k.tone || '')}">${fmtVal(k.value)}</span>
+                  <span class="kpi-label">${esc(k.label)}</span>
+                </div>
+              `).join('')}
+            </section>
+            <section class="var-b-grid">
+              ${gridItems.map((g, i) => `
+                <div class="var-b-cell">
+                  <div class="var-b-head">
+                    <span class="var-b-num">0${i + 1}</span>
+                    <span class="var-b-title">${esc(g.title)}</span>
+                  </div>
+                  <span class="var-b-desc">${esc(g.desc)}</span>
+                </div>
+              `).join('')}
+            </section>
+          `;
+        } else {
+          const shortTitles = ['Холодный пуск', 'Термостабильность', 'Моющий запас TBN'];
+          const shortSubs = ['Уверенная прокачка зимой', 'Низкий расход на угар', 'Топливо до 500 ppm серы'];
+          const techPts = [
+            'Прочная масляная плёнка',
+            'Защита в режиме Start-Stop',
+            'Стойкость к отложениям',
+            'Подходит для Long Life'
+          ];
+          mid.innerHTML = `
+            <section class="var-c-split">
+              <div class="var-c-left">
+                ${kpis.map((k, i) => `
+                  <div class="var-c-row">
+                    <span class="kpi-val ${esc(k.tone || '')}">${fmtVal(k.value)}</span>
+                    <div class="var-c-text">
+                      <span class="var-c-title">${esc(k.shortTitle || shortTitles[i] || k.label)}</span>
+                      <span class="var-c-sub">${esc(k.shortSub || shortSubs[i] || '')}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="var-c-right">
+                <div>
+                  ${data.isEster ? '<img class="var-c-ester-img" src="assets/ester_logo.png" alt="ESTER" />' : ''}
+                  <div class="var-c-tech-label">${data.isEster ? 'Технология синтеза' : 'Преимущества'}</div>
+                </div>
+                <div class="var-c-points">
+                  ${techPts.map(pt => `<div class="var-c-pt">${esc(pt)}</div>`).join('')}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        const tds = Array.isArray(data.tds) ? data.tds : [];
+        document.getElementById('el-tds-body').innerHTML = tds.map(row => `
+          <tr>
+            <td class="tds-name">${esc(row.name)}</td>
+            <td class="tds-val-cell">
+              <span class="tds-val">${esc(row.value)}</span>${row.unit ? `<span class="tds-unit">${esc(row.unit)}</span>` : ''}
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const prodId = params.get('prod') || MannolCore.getLastProductId();
+      const prod = MannolProducts.getProductById(prodId);
+      const saved = MannolCore.loadSlideState(prod.id, 'props', {
+        code: prod.code,
+        name: prod.name,
+        viscosity: prod.viscosity,
+        isEster: prod.isEster,
+        bgImg: prod.bgImg,
+        variant: params.get('variant') || 'a',
+        ...(prod.props || {})
+      });
+      if (params.get('variant')) saved.variant = params.get('variant');
+      renderSlide(saved);
+
+      window.addEventListener('message', async (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === 'MANNOL_SYNC_SLIDE' && msg.payload) {
+          renderSlide(msg.payload);
+        } else if (msg.type === 'MANNOL_EXPORT_SLIDE') {
+          try {
+            const el = document.getElementById('slide-canvas');
+            const fmt = msg.format || 'png';
+            const fname = msg.filename || `03_${prod.id}_props.${fmt}`;
+            await MannolCore.exportCanvas(el, fname, fmt);
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: true, filename: fname }, '*');
+          } catch (err) {
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: false, error: String(err) }, '*');
+          }
+        }
+      });
+
+      window.parent.postMessage({ type: 'MANNOL_SLIDE_READY', slide: 'props' }, '*');
+    })();
+  </script>
+</body>
+</html>

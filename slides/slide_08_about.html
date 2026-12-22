@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>MANNOL Studio — Слайд 08 (ТД Русойл — О компании)</title>
+  <link rel="stylesheet" href="styles/tokens.css?v=10" />
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="js/products.js?v=10"></script>
+  <script src="js/core.js?v=10"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07090e;
+      overflow: hidden;
+      width: 1000px;
+      height: 1334px;
+    }
+
+    .slide-canvas {
+      background-image: none !important;
+      background-color: #090C12;
+    }
+
+    /* Unified corner SKU digits (identical across all slides) */
+    .sku-corner-chip {
+      position: absolute;
+      top: 60px;
+      right: 44px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      color: var(--mn-yellow);
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Full-bleed edge-to-edge photographic upper stage (no box frame!) */
+    .hero-bleed {
+      position: absolute;
+      left: 0;
+      top: 110px;
+      width: 1000px;
+      height: 580px;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .hero-bleed img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 52%;
+      display: block;
+    }
+
+    .hero-bleed-fade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(9, 12, 18, 0.88) 0%, rgba(9, 12, 18, 0.36) 28%, rgba(9, 12, 18, 0.06) 56%, rgba(9, 12, 18, 0.82) 86%, #090C12 100%),
+        linear-gradient(90deg, rgba(9, 12, 18, 0.55) 0%, rgba(9, 12, 18, 0.0) 45%);
+    }
+
+    .content-stage {
+      position: relative;
+      z-index: 10;
+      width: 1000px;
+      height: 1334px;
+      padding: 184px 44px 186px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ── EDITORIAL HEADER FLOATING CLEANLY OVER FULL-BLEED PHOTO ── */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-sub {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-title {
+      display: inline-block;
+      width: max-content;
+      margin-top: 2px;
+      font-family: var(--font-display);
+      font-size: 56px;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--mn-white);
+      text-shadow: 0 5px 24px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+
+    .hero-title .accent { color: var(--mn-yellow); }
+
+    /* ── LOWER EDITORIAL 2-COLUMN SPREAD (ZERO 01/02/03, ZERO BOXES) ── */
+    .editorial-spread {
+      display: grid;
+      grid-template-columns: 315px 1fr;
+      gap: 36px;
+      align-items: stretch;
+      padding-top: 22px;
+      border-top: 2px solid rgba(255, 255, 255, 0.18);
+      position: relative;
+    }
+
+    .editorial-spread::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 148px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    /* Left Column: 3 Oversized Stacked KPIs */
+    .kpi-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 28px;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .kpi-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .kpi-block:first-child { padding-top: 0; }
+    .kpi-block:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .kpi-num {
+      font-family: var(--font-display);
+      font-size: 38px;
+      line-height: 1.02;
+      color: var(--mn-white);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .kpi-num.yellow { color: var(--mn-yellow); }
+    .kpi-num.blue { color: var(--mn-blue); }
+
+    .kpi-cap {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1.2;
+      color: #B9C6D8;
+    }
+
+    /* Right Column: 3 Clean Editorial Copy Blocks (exact ZIC Studio copy, NO numbers/icons) */
+    .copy-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .copy-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .copy-heading {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 25px;
+      line-height: 1.12;
+      color: var(--mn-white);
+      letter-spacing: -0.01em;
+    }
+
+    .copy-text {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 19.5px;
+      line-height: 1.32;
+      color: #D2DCEB;
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-canvas" class="slide-canvas">
+    <!-- Full-Bleed White & Deep Navy Rusoil Truck -->
+    <div class="hero-bleed">
+      <img id="el-truck-img" src="assets/rusoil_truck_brand.jpg" alt="ТД Русойл — логистика и автопарк" />
+      <div class="hero-bleed-fade"></div>
+    </div>
+
+    <div id="el-code" class="sku-corner-chip">7915</div>
+
+    <div id="content-stage" class="content-stage">
+      <header class="slide-header">
+        <div class="eyebrow-sub">Официальный дистрибьютор в Уральском округе</div>
+        <h1 class="hero-title">ТД <span class="accent">РУСОЙЛ</span></h1>
+      </header>
+
+      <!-- Lower Asymmetric Editorial Spread -->
+      <section class="editorial-spread">
+        <div class="kpi-stack">
+          <div class="kpi-block">
+            <span class="kpi-num yellow">С 1998 г.</span>
+            <span class="kpi-cap">Более 25 лет на рынке</span>
+          </div>
+          <div class="kpi-block">
+            <span class="kpi-num">15 000+</span>
+            <span class="kpi-cap">SKU: масла, фильтры и др.</span>
+          </div>
+          <div class="kpi-block">
+            <span class="kpi-num blue">~2,0 млрд ₽</span>
+            <span class="kpi-cap">Годовой оборот ТД «Русойл»</span>
+          </div>
+        </div>
+
+        <div class="copy-stack">
+          <div class="copy-block">
+            <span class="copy-heading">Официальная дистрибуция</span>
+            <p class="copy-text">Прямые контракты с 35+ ведущими брендами: MANNOL, ZIC (SK Enmove), ЛУКОЙЛ, Sintec, LAVR и др. Гарантия подлинности каждой партии.</p>
+          </div>
+
+          <div class="copy-block">
+            <span class="copy-heading">Собственные складские запасы</span>
+            <p class="copy-text">Постоянное наличие более 15 000 наименований продукции и строгий контроль условий хранения на распределительных складах.</p>
+          </div>
+
+          <div class="copy-block">
+            <span class="copy-heading">Региональная сеть и логистика</span>
+            <p class="copy-text">Головной офис и склады в Тюмени, собственная доставка и филиалы по Уралу, Западной Сибири, ХМАО и ЯНАО.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <img id="el-shapka-top" class="shapka-top" src="assets/top_shapka.png" alt="" />
+    <img id="el-shapka-bottom" class="shapka-bottom" src="assets/bottom_shapka.png" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const prodId = params.get('prod') || MannolCore.getLastProductId();
+      const prod = MannolProducts.getProductById(prodId);
+
+      function applyTheme(data) {
+        if (!data) return;
+        const cleanCode = String(data.code || '').replace(/^MN\s*/i, '').trim();
+        const codeEl = document.getElementById('el-code');
+        if (codeEl && cleanCode) codeEl.textContent = cleanCode;
+      }
+
+      applyTheme({ code: prod.code });
+
+      window.addEventListener('message', async (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === 'MANNOL_SYNC_SLIDE' && msg.payload) {
+          applyTheme(msg.payload);
+        } else if (msg.type === 'MANNOL_EXPORT_SLIDE') {
+          try {
+            const el = document.getElementById('slide-canvas');
+            const fmt = msg.format || 'png';
+            const fname = msg.filename || `08_${prod.id}_about.${fmt}`;
+            await MannolCore.exportCanvas(el, fname, fmt);
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: true, filename: fname }, '*');
+          } catch (err) {
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: false, error: String(err) }, '*');
+          }
+        }
+      });
+
+      window.parent.postMessage({ type: 'MANNOL_SLIDE_READY', slide: 'about' }, '*');
+    })();
+  </script>
+</body>
+</html>
