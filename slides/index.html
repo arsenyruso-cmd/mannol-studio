@@ -163,11 +163,16 @@
             <div class="font-bold text-white mt-0.5">Оригинал</div>
             <div class="text-[10px] text-emerald-400 mt-0.5">Бренд</div>
           </button>
-          <div class="p-2.5 rounded-xl bg-white/[0.02] border border-white/5 opacity-50 text-left">
-            <div class="text-[10px] font-bold text-slate-500">#05</div>
-            <div class="font-bold text-slate-300 mt-0.5">Смена дизайна</div>
-            <div class="text-[10px] text-slate-500 mt-0.5">Бренд</div>
-          </div>
+          <button data-preview-tab="design" class="slot-card p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-left">
+            <div class="text-[10px] font-bold text-[#4FC3F7]">#05</div>
+            <div class="font-bold text-white mt-0.5">Смена дизайна</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5">Бренд</div>
+          </button>
+          <button data-preview-tab="brand" class="slot-card p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-left">
+            <div class="text-[10px] font-bold text-[#4FC3F7]">#06</div>
+            <div class="font-bold text-white mt-0.5">О бренде</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5">Бренд</div>
+          </button>
           <button data-preview-tab="cert" class="slot-card p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-left">
             <div class="text-[10px] font-bold text-[#4FC3F7]">#07</div>
             <div class="font-bold text-white mt-0.5">Сертификат</div>
@@ -177,6 +182,11 @@
             <div class="text-[10px] font-bold text-[#4FC3F7]">#08</div>
             <div class="font-bold text-white mt-0.5">О ТД Русойл</div>
             <div class="text-[10px] text-emerald-400 mt-0.5">Бренд</div>
+          </button>
+          <button data-preview-tab="support" class="slot-card p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-left">
+            <div class="text-[10px] font-bold text-[#4FC3F7]">#09</div>
+            <div class="font-bold text-white mt-0.5">Поддержка</div>
+            <div class="text-[10px] text-emerald-400 mt-0.5">Ozon</div>
           </button>
         </div>
       </section>
@@ -265,8 +275,11 @@
             <button id="tab-specs" class="tab-btn active">#02</button>
             <button id="tab-props" class="tab-btn">#03</button>
             <button id="tab-verify" class="tab-btn">#04</button>
+            <button id="tab-design" class="tab-btn">#05</button>
+            <button id="tab-brand" class="tab-btn">#06</button>
             <button id="tab-cert" class="tab-btn">#07</button>
-            <button id="tab-about" class="tab-btn">#08 О нас</button>
+            <button id="tab-about" class="tab-btn">#08</button>
+            <button id="tab-support" class="tab-btn">#09</button>
           </div>
           <div id="props-variant-bar" class="hidden items-center gap-1">
             <button data-var="a" class="var-btn tab-btn active !px-2.5 !py-1">A</button>
@@ -282,8 +295,11 @@
           <iframe id="slide-iframe" src="slide_02_specs.html?v=4" class="preview-iframe"></iframe>
           <iframe id="slide-iframe-props" src="slide_03_props.html?v=6" class="preview-iframe hidden"></iframe>
           <iframe id="slide-iframe-verify" src="slide_04_verify.html?v=2" class="preview-iframe hidden"></iframe>
+          <iframe id="slide-iframe-design" src="slide_05_design.html?v=1" class="preview-iframe hidden"></iframe>
+          <iframe id="slide-iframe-brand" src="slide_06_brand.html?v=3" class="preview-iframe hidden"></iframe>
           <iframe id="slide-iframe-cert" src="slide_07_cert.html?v=2" class="preview-iframe hidden"></iframe>
-          <iframe id="slide-iframe-about" src="slide_08_about.html?v=1" class="preview-iframe hidden"></iframe>
+          <iframe id="slide-iframe-about" src="slide_08_about.html?v=3" class="preview-iframe hidden"></iframe>
+          <iframe id="slide-iframe-support" src="slide_09_support.html?v=1" class="preview-iframe hidden"></iframe>
         </div>
 
         <!-- Export Actions -->
@@ -309,8 +325,11 @@
       const iframe = document.getElementById('slide-iframe');
       const iframeProps = document.getElementById('slide-iframe-props');
       const iframeVerify = document.getElementById('slide-iframe-verify');
+      const iframeDesign = document.getElementById('slide-iframe-design');
+      const iframeBrand = document.getElementById('slide-iframe-brand');
       const iframeCert = document.getElementById('slide-iframe-cert');
       const iframeAbout = document.getElementById('slide-iframe-about');
+      const iframeSupport = document.getElementById('slide-iframe-support');
       const previewWrap = document.getElementById('preview-wrap');
       const coverImg = document.getElementById('cover-preview-img');
       const statusEl = document.getElementById('export-status');
@@ -321,8 +340,11 @@
         iframe.style.transform = `scale(${scale})`;
         if (iframeProps) iframeProps.style.transform = `scale(${scale})`;
         if (iframeVerify) iframeVerify.style.transform = `scale(${scale})`;
+        if (iframeDesign) iframeDesign.style.transform = `scale(${scale})`;
+        if (iframeBrand) iframeBrand.style.transform = `scale(${scale})`;
         if (iframeCert) iframeCert.style.transform = `scale(${scale})`;
         if (iframeAbout) iframeAbout.style.transform = `scale(${scale})`;
+        if (iframeSupport) iframeSupport.style.transform = `scale(${scale})`;
       }
       window.addEventListener('resize', scaleIframe);
       setTimeout(scaleIframe, 50);
@@ -421,11 +443,20 @@
         if (iframeVerify && iframeVerify.contentWindow) {
           iframeVerify.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
         }
+        if (iframeDesign && iframeDesign.contentWindow) {
+          iframeDesign.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code, canisterImg: state.canisterImg } }, '*');
+        }
+        if (iframeBrand && iframeBrand.contentWindow) {
+          iframeBrand.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
+        }
         if (iframeCert && iframeCert.contentWindow) {
           iframeCert.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
         }
         if (iframeAbout && iframeAbout.contentWindow) {
           iframeAbout.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
+        }
+        if (iframeSupport && iframeSupport.contentWindow) {
+          iframeSupport.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
         }
       }
 
@@ -443,8 +474,11 @@
         document.getElementById('tab-specs').classList.toggle('active', tab === 'specs');
         document.getElementById('tab-props').classList.toggle('active', tab === 'props');
         document.getElementById('tab-verify').classList.toggle('active', tab === 'verify');
+        document.getElementById('tab-design').classList.toggle('active', tab === 'design');
+        document.getElementById('tab-brand').classList.toggle('active', tab === 'brand');
         document.getElementById('tab-cert').classList.toggle('active', tab === 'cert');
         document.getElementById('tab-about').classList.toggle('active', tab === 'about');
+        document.getElementById('tab-support').classList.toggle('active', tab === 'support');
         const varBar = document.getElementById('props-variant-bar');
         if (varBar) {
           varBar.classList.toggle('hidden', tab !== 'props');
@@ -454,17 +488,29 @@
         iframe.classList.toggle('hidden', tab !== 'specs');
         if (iframeProps) iframeProps.classList.toggle('hidden', tab !== 'props');
         if (iframeVerify) iframeVerify.classList.toggle('hidden', tab !== 'verify');
+        if (iframeDesign) iframeDesign.classList.toggle('hidden', tab !== 'design');
+        if (iframeBrand) iframeBrand.classList.toggle('hidden', tab !== 'brand');
         if (iframeCert) iframeCert.classList.toggle('hidden', tab !== 'cert');
         if (iframeAbout) iframeAbout.classList.toggle('hidden', tab !== 'about');
+        if (iframeSupport) iframeSupport.classList.toggle('hidden', tab !== 'support');
         if (tab === 'props') syncPropsIframe();
         if (tab === 'verify' && iframeVerify && iframeVerify.contentWindow) {
           iframeVerify.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
+        }
+        if (tab === 'design' && iframeDesign && iframeDesign.contentWindow) {
+          iframeDesign.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code, canisterImg: state.canisterImg } }, '*');
+        }
+        if (tab === 'brand' && iframeBrand && iframeBrand.contentWindow) {
+          iframeBrand.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
         }
         if (tab === 'cert' && iframeCert && iframeCert.contentWindow) {
           iframeCert.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
         }
         if (tab === 'about' && iframeAbout && iframeAbout.contentWindow) {
           iframeAbout.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
+        }
+        if (tab === 'support' && iframeSupport && iframeSupport.contentWindow) {
+          iframeSupport.contentWindow.postMessage({ type: 'MANNOL_SYNC_SLIDE', payload: { bgImg: state.bgImg, bgDim: state.bgDim || 0, code: state.code } }, '*');
         }
       }
 
@@ -506,8 +552,11 @@
       document.getElementById('tab-specs').addEventListener('click', () => setPreviewTab('specs'));
       document.getElementById('tab-props').addEventListener('click', () => setPreviewTab('props'));
       document.getElementById('tab-verify').addEventListener('click', () => setPreviewTab('verify'));
+      document.getElementById('tab-design').addEventListener('click', () => setPreviewTab('design'));
+      document.getElementById('tab-brand').addEventListener('click', () => setPreviewTab('brand'));
       document.getElementById('tab-cert').addEventListener('click', () => setPreviewTab('cert'));
       document.getElementById('tab-about').addEventListener('click', () => setPreviewTab('about'));
+      document.getElementById('tab-support').addEventListener('click', () => setPreviewTab('support'));
       document.querySelectorAll('.var-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activePropsVariant = btn.dataset.var;
@@ -528,12 +577,21 @@
         } else if (activeTab === 'verify' && iframeVerify) {
           const fname = `04_${activeProd.id}_verify.${format}`;
           iframeVerify.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
+        } else if (activeTab === 'design' && iframeDesign) {
+          const fname = `05_${activeProd.id}_design.${format}`;
+          iframeDesign.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
+        } else if (activeTab === 'brand' && iframeBrand) {
+          const fname = `06_${activeProd.id}_brand.${format}`;
+          iframeBrand.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
         } else if (activeTab === 'cert' && iframeCert) {
           const fname = `07_${activeProd.id}_cert.${format}`;
           iframeCert.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
         } else if (activeTab === 'about' && iframeAbout) {
           const fname = `08_${activeProd.id}_about.${format}`;
           iframeAbout.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
+        } else if (activeTab === 'support' && iframeSupport) {
+          const fname = `09_${activeProd.id}_support.${format}`;
+          iframeSupport.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');
         } else {
           const fname = `02_${activeProd.id}_specs.${format}`;
           iframe.contentWindow.postMessage({ type: 'MANNOL_EXPORT_SLIDE', format, filename: fname }, '*');

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>MANNOL Studio — Слайд 09 (Поддержка Ozon)</title>
+  <link rel="stylesheet" href="styles/tokens.css?v=12" />
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="js/products.js?v=12"></script>
+  <script src="js/core.js?v=12"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07090e;
+      overflow: hidden;
+      width: 1000px;
+      height: 1334px;
+    }
+
+    /* Unified corner SKU digits */
+    .sku-corner-chip {
+      position: absolute;
+      top: 60px;
+      right: 44px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      color: var(--mn-yellow);
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+    }
+
+    .content-stage {
+      position: relative;
+      z-index: 10;
+      width: 1000px;
+      height: 1334px;
+      padding: 184px 44px 184px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ── HEADER ── */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-sub {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .hero-title {
+      display: inline-block;
+      width: max-content;
+      margin-top: -4px;
+      font-family: var(--font-display);
+      font-size: 52px;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--mn-white);
+      text-shadow: 0 5px 22px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    .hero-title .accent { color: var(--mn-yellow); }
+
+    .header-rule {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-rule-accent {
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .header-rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    /* ── SECTION 1: 3 ORDER SCENARIOS (OPEN ROW) ── */
+    .issues-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 14px 0 22px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+
+    .issue-col {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 18px;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .issue-col:first-child { padding-left: 0; }
+    .issue-col:last-child { border-right: none; padding-right: 0; }
+
+    .issue-icon {
+      width: 42px;
+      height: 42px;
+      color: var(--mn-yellow);
+      flex-shrink: 0;
+    }
+
+    .issue-title {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 26px;
+      line-height: 1.12;
+      color: var(--mn-white);
+    }
+
+    /* ── SECTION 2: CHAT CALLOUT + 3 FACTS (OPEN LAYOUT) ── */
+    .advice-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .advice-callout {
+      padding-left: 22px;
+      border-left: 5px solid var(--mn-yellow);
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 32px;
+      line-height: 1.18;
+      color: var(--mn-white);
+    }
+
+    .advice-callout span {
+      color: var(--mn-yellow);
+    }
+
+    .advice-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 4px;
+    }
+
+    .advice-bullet {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 1.26;
+      color: #D2DCEB;
+    }
+
+    .advice-bullet::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--mn-blue);
+      flex-shrink: 0;
+      transform: translateY(-4px);
+    }
+
+    /* ── SECTION 3: 2-COLUMN MOBILE INSTRUCTION ── */
+    .steps-section {
+      position: relative;
+      flex-shrink: 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .steps-section::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .steps-heading {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .steps-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .steps-col:last-child {
+      padding-left: 30px;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .steps-col-title {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 30px;
+      line-height: 1.1;
+      color: var(--mn-yellow);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .step-idx {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--mn-blue);
+    }
+
+    .step-txt {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 23.5px;
+      line-height: 1.24;
+      color: #E6EEF8;
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-canvas" class="slide-canvas">
+    <div id="el-bg-scrim" class="bg-scrim" style="opacity: 0;"></div>
+
+    <div id="el-code" class="sku-corner-chip">7915</div>
+
+    <div id="content-stage" class="content-stage">
+      <header class="slide-header">
+        <div class="eyebrow-sub">Сервис и поддержка покупателей</div>
+        <h1 class="hero-title">ВОПРОСЫ <span class="accent">ПО ЗАКАЗУ?</span></h1>
+        <div class="header-rule">
+          <div class="header-rule-accent"></div>
+          <div class="header-rule-line"></div>
+        </div>
+      </header>
+
+      <!-- 3 Scenarios -->
+      <section class="issues-row">
+        <div class="issue-col">
+          <svg class="issue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span class="issue-title">Повреждена упаковка</span>
+        </div>
+        <div class="issue-col">
+          <svg class="issue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+          <span class="issue-title">Перепутали товар</span>
+        </div>
+        <div class="issue-col">
+          <svg class="issue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="issue-title">Задержалась доставка</span>
+        </div>
+      </section>
+
+      <!-- Callout + 3 Moderation-Safe Bullets -->
+      <section class="advice-section">
+        <div class="advice-callout">
+          Обратитесь в поддержку Ozon или напишите нам — <span>решим вопрос быстрее</span>
+        </div>
+        <div class="advice-bullets">
+          <div class="advice-bullet">В отзывах оценивается качество самого товара, а не работа доставки.</div>
+          <div class="advice-bullet">Доставкой занимается Ozon — продавец не может повлиять на сроки.</div>
+          <div class="advice-bullet">Служба поддержки не получает уведомлений из отзывов.</div>
+        </div>
+      </section>
+
+      <!-- 2-Column Mobile Guide -->
+      <footer class="steps-section">
+        <div class="steps-heading">Инструкция по обращению для мобильных устройств</div>
+        <div class="steps-grid">
+          <div class="steps-col">
+            <span class="steps-col-title">Поддержка Ozon</span>
+            <div class="steps-list">
+              <div class="step-item"><span class="step-idx">1</span><span class="step-txt">Откройте раздел «Профиль»</span></div>
+              <div class="step-item"><span class="step-idx">2</span><span class="step-txt">Нажмите на иконку сообщений</span></div>
+              <div class="step-item"><span class="step-idx">3</span><span class="step-txt">Выберите «Поддержка Ozon»</span></div>
+            </div>
+          </div>
+
+          <div class="steps-col">
+            <span class="steps-col-title">Чат с ТД «Русойл»</span>
+            <div class="steps-list">
+              <div class="step-item"><span class="step-idx">1</span><span class="step-txt">Откройте карточку или найдите ТД «Русойл» в поиске</span></div>
+              <div class="step-item"><span class="step-idx">2</span><span class="step-txt">Перейдите в магазин ТД «Русойл»</span></div>
+              <div class="step-item"><span class="step-idx">3</span><span class="step-txt">Нажмите иконку сообщений рядом с кнопкой «Каталог»</span></div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <img id="el-shapka-top" class="shapka-top" src="assets/top_shapka.png" alt="" />
+    <img id="el-shapka-bottom" class="shapka-bottom" src="assets/bottom_shapka.png" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const prodId = params.get('prod') || MannolCore.getLastProductId();
+      const prod = MannolProducts.getProductById(prodId);
+
+      function applyTheme(data) {
+        if (!data) return;
+        const canvas = document.getElementById('slide-canvas');
+        if (data.bgImg) canvas.style.backgroundImage = `url('${data.bgImg}')`;
+        const scrimEl = document.getElementById('el-bg-scrim');
+        if (scrimEl) scrimEl.style.opacity = String(Math.max(0, Math.min(100, Number(data.bgDim || 0))) / 100);
+        const cleanCode = String(data.code || '').replace(/^MN\s*/i, '').trim();
+        const codeEl = document.getElementById('el-code');
+        if (codeEl && cleanCode) codeEl.textContent = cleanCode;
+      }
+
+      applyTheme({ bgImg: prod.bgImg, bgDim: 0, code: prod.code });
+
+      window.addEventListener('message', async (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === 'MANNOL_SYNC_SLIDE' && msg.payload) {
+          applyTheme(msg.payload);
+        } else if (msg.type === 'MANNOL_EXPORT_SLIDE') {
+          try {
+            const el = document.getElementById('slide-canvas');
+            const fmt = msg.format || 'png';
+            const fname = msg.filename || `09_${prod.id}_support.${fmt}`;
+            await MannolCore.exportCanvas(el, fname, fmt);
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: true, filename: fname }, '*');
+          } catch (err) {
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: false, error: String(err) }, '*');
+          }
+        }
+      });
+
+      window.parent.postMessage({ type: 'MANNOL_SLIDE_READY', slide: 'support' }, '*');
+    })();
+  </script>
+</body>
+</html>

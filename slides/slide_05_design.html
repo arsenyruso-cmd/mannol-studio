@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>MANNOL Studio — Слайд 05 (Смена дизайна канистры)</title>
+  <link rel="stylesheet" href="styles/tokens.css?v=13" />
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="js/products.js?v=13"></script>
+  <script src="js/core.js?v=13"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07090e;
+      overflow: hidden;
+      width: 1000px;
+      height: 1334px;
+    }
+
+    /* Unified corner SKU digits */
+    .sku-corner-chip {
+      position: absolute;
+      top: 60px;
+      right: 44px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      color: var(--mn-yellow);
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+    }
+
+    .content-stage {
+      position: relative;
+      z-index: 10;
+      width: 1000px;
+      height: 1334px;
+      padding: 184px 44px 184px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ── HEADER ── */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-sub {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .hero-title {
+      display: inline-block;
+      width: max-content;
+      margin-top: -4px;
+      font-family: var(--font-display);
+      font-size: 54px;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--mn-white);
+      text-shadow: 0 5px 22px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    .hero-title .accent { color: var(--mn-yellow); }
+
+    .header-rule {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-rule-accent {
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .header-rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    /* ── ARCHETYPE D: 50/50 SPLIT COMPARISON ── */
+    .compare-stage {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 76px 1fr;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .compare-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .compare-tag {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-bottom: 3px solid rgba(255, 255, 255, 0.28);
+      color: #B6C2D4;
+    }
+
+    .compare-tag.new {
+      color: var(--mn-yellow);
+      border-bottom-color: var(--mn-yellow);
+    }
+
+    .compare-img-wrap {
+      position: relative;
+      height: 430px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compare-glow {
+      position: absolute;
+      width: 280px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 204, 0, 0.22) 0%, transparent 70%);
+      filter: blur(18px);
+      z-index: 1;
+    }
+
+    .compare-img {
+      position: relative;
+      z-index: 3;
+      max-height: 420px;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.8));
+    }
+
+    .compare-img.old-tone {
+      filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.75)) saturate(0.7) brightness(0.92);
+    }
+
+    .arrow-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 40px;
+    }
+
+    /* ── BOTTOM OPEN REASSURANCE SECTION (NO BOXES, NO 01/02/03) ── */
+    .reassure-section {
+      position: relative;
+      flex-shrink: 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .reassure-section::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .reassure-callout {
+      padding-left: 20px;
+      border-left: 5px solid var(--mn-yellow);
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 27px;
+      line-height: 1.18;
+      color: var(--mn-white);
+    }
+
+    .reassure-callout span { color: var(--mn-yellow); }
+
+    .reassure-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .reassure-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .reassure-title {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 23px;
+      line-height: 1.15;
+      color: var(--mn-blue);
+    }
+
+    .reassure-desc {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.26;
+      color: #D2DCEB;
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-canvas" class="slide-canvas">
+    <div id="el-bg-scrim" class="bg-scrim" style="opacity: 0;"></div>
+
+    <div id="el-code" class="sku-corner-chip">7915</div>
+
+    <div id="content-stage" class="content-stage">
+      <header class="slide-header">
+        <div class="eyebrow-sub">Обновление упаковки MANNOL</div>
+        <h1 class="hero-title">СМЕНА <span class="accent">ДИЗАЙНА</span></h1>
+        <div class="header-rule">
+          <div class="header-rule-accent"></div>
+          <div class="header-rule-line"></div>
+        </div>
+      </header>
+
+      <!-- 50/50 Visual Comparison -->
+      <section class="compare-stage">
+        <div class="compare-col">
+          <span class="compare-tag">Предыдущий дизайн</span>
+          <div class="compare-img-wrap">
+            <img id="el-old-canister" class="compare-img old-tone" src="assets/old_canister.png" onerror="this.src='../src/MN7915_4_F.png'" alt="Предыдущий дизайн канистры MANNOL" />
+          </div>
+        </div>
+
+        <div class="arrow-col" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FECC00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <polyline points="14 6 20 12 14 18"/>
+          </svg>
+        </div>
+
+        <div class="compare-col">
+          <span class="compare-tag new">Новый дизайн</span>
+          <div class="compare-img-wrap">
+            <div class="compare-glow"></div>
+            <img id="el-new-canister" class="compare-img" src="../src/MN7915_4_F.png" alt="Новый дизайн канистры MANNOL" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Open Reassurance -->
+      <footer class="reassure-section">
+        <div class="reassure-callout">
+          Отличие дизайна канистры <span>не является признаком подделки</span>
+        </div>
+        <div class="reassure-grid">
+          <div class="reassure-col">
+            <span class="reassure-title">Ротация партий</span>
+            <span class="reassure-desc">В переходный период со складов может прийти тара в новом или предыдущем оформлении</span>
+          </div>
+          <div class="reassure-col">
+            <span class="reassure-title">Качество и допуски</span>
+            <span class="reassure-desc">Технология SCT неизменна, при этом в новом дизайне допуски могут обновляться до более актуальных</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <img id="el-shapka-top" class="shapka-top" src="assets/top_shapka.png" alt="" />
+    <img id="el-shapka-bottom" class="shapka-bottom" src="assets/bottom_shapka.png" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const prodId = params.get('prod') || MannolCore.getLastProductId();
+      const prod = MannolProducts.getProductById(prodId);
+
+      function applyTheme(data) {
+        if (!data) return;
+        const canvas = document.getElementById('slide-canvas');
+        if (data.bgImg) canvas.style.backgroundImage = `url('${data.bgImg}')`;
+        const scrimEl = document.getElementById('el-bg-scrim');
+        if (scrimEl) scrimEl.style.opacity = String(Math.max(0, Math.min(100, Number(data.bgDim || 0))) / 100);
+        const cleanCode = String(data.code || '').replace(/^MN\s*/i, '').trim();
+        const codeEl = document.getElementById('el-code');
+        if (codeEl && cleanCode) codeEl.textContent = cleanCode;
+        if (data.canisterImg) {
+          document.getElementById('el-new-canister').src = data.canisterImg;
+        }
+      }
+
+      applyTheme({ bgImg: prod.bgImg, bgDim: 0, code: prod.code, canisterImg: prod.canisterImg });
+
+      window.addEventListener('message', async (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === 'MANNOL_SYNC_SLIDE' && msg.payload) {
+          applyTheme(msg.payload);
+        } else if (msg.type === 'MANNOL_EXPORT_SLIDE') {
+          try {
+            const el = document.getElementById('slide-canvas');
+            const fmt = msg.format || 'png';
+            const fname = msg.filename || `05_${prod.id}_design.${fmt}`;
+            await MannolCore.exportCanvas(el, fname, fmt);
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: true, filename: fname }, '*');
+          } catch (err) {
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: false, error: String(err) }, '*');
+          }
+        }
+      });
+
+      window.parent.postMessage({ type: 'MANNOL_SLIDE_READY', slide: 'design' }, '*');
+    })();
+  </script>
+</body>
+</html>

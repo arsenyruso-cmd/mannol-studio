@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>MANNOL Studio — Слайд 06 (О бренде и производстве MANNOL)</title>
+  <link rel="stylesheet" href="styles/tokens.css?v=11" />
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="js/products.js?v=11"></script>
+  <script src="js/core.js?v=11"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #07090e;
+      overflow: hidden;
+      width: 1000px;
+      height: 1334px;
+    }
+
+    /* Unified corner SKU digits */
+    .sku-corner-chip {
+      position: absolute;
+      top: 60px;
+      right: 44px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      color: var(--mn-yellow);
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+    }
+
+    .content-stage {
+      position: relative;
+      z-index: 10;
+      width: 1000px;
+      height: 1334px;
+      padding: 184px 44px 184px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ── HEADER ── */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow-sub {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .hero-title {
+      display: inline-block;
+      width: max-content;
+      margin-top: -4px;
+      font-family: var(--font-display);
+      font-size: 54px;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--mn-white);
+      text-shadow: 0 5px 22px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    .hero-title .accent { color: var(--mn-yellow); }
+
+    .header-rule {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-rule-accent {
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .header-rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    /* ── SECTION 1: 3 SCULPTURAL BRAND STATS ── */
+    .brand-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 6px 0;
+      flex-shrink: 0;
+    }
+
+    .b-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 24px;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .b-stat:first-child { padding-left: 0; }
+    .b-stat:last-child { border-right: none; padding-right: 0; }
+
+    .b-val {
+      font-family: var(--font-display);
+      font-size: 48px;
+      line-height: 0.96;
+      color: var(--mn-white);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+    }
+    .b-val.yellow { color: var(--mn-yellow); }
+    .b-val.blue { color: var(--mn-blue); }
+
+    .b-lbl {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mn-text-muted);
+    }
+
+    /* ── SECTION 2: GEOGRAPHY OF ENGINEERING & PLANTS (ZERO BOXES, ZERO 01/02/03) ── */
+    .geo-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .geo-heading {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mn-blue);
+    }
+
+    .geo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .geo-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 14px;
+      border-top: 3px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .geo-col.primary {
+      border-top-color: var(--mn-yellow);
+    }
+
+    .geo-code {
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      color: var(--mn-yellow);
+    }
+
+    .geo-title {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 26px;
+      line-height: 1.1;
+      color: var(--mn-white);
+    }
+
+    .geo-desc {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 19.5px;
+      line-height: 1.28;
+      color: #CDD8E7;
+    }
+
+    /* ── SECTION 2.5: HOW TO CHECK THE PLANT (PRACTICAL BUYER GUIDE) ── */
+    .plant-check {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 16px 0 4px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .plant-check-head {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: -8px;
+    }
+
+    .plant-check-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mn-yellow);
+    }
+
+    .plant-check-sub {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 17px;
+      color: var(--mn-text-muted);
+    }
+
+    .plant-method {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .plant-method-title {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1.12;
+      color: var(--mn-white);
+    }
+
+    .plant-method-desc {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 18.5px;
+      line-height: 1.26;
+      color: #CDD8E7;
+    }
+
+    /* ── SECTION 3: OEM CAR BRANDS GRID (OPEN LAYOUT) ── */
+    .oem-section {
+      position: relative;
+      flex-shrink: 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .oem-section::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 136px;
+      height: 4px;
+      background: var(--mn-yellow);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    .oem-heading {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mn-text-muted);
+    }
+
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 20px 18px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .logo-slot {
+      width: 100%;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-slot img {
+      max-width: 105px;
+      max-height: 48px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.92;
+    }
+
+    .logo-slot img.logo-detail {
+      filter: grayscale(1) brightness(1.18) contrast(1.18);
+      opacity: 0.95;
+    }
+
+    .logo-more {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--mn-yellow);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div id="slide-canvas" class="slide-canvas">
+    <div id="el-bg-scrim" class="bg-scrim" style="opacity: 0;"></div>
+
+    <div id="el-code" class="sku-corner-chip">7915</div>
+
+    <div id="content-stage" class="content-stage">
+      <header class="slide-header">
+        <div class="eyebrow-sub">Немецкие технологии • SCT-Vertriebs GmbH</div>
+        <h1 class="hero-title">О БРЕНДЕ <span class="accent">MANNOL</span></h1>
+        <div class="header-rule">
+          <div class="header-rule-accent"></div>
+          <div class="header-rule-line"></div>
+        </div>
+      </header>
+
+      <!-- 3 Brand Scale Numbers -->
+      <section class="brand-stats">
+        <div class="b-stat">
+          <span class="b-val yellow">1993</span>
+          <span class="b-lbl">Основан в Германии</span>
+        </div>
+        <div class="b-stat">
+          <span class="b-val">90+</span>
+          <span class="b-lbl">Стран поставок</span>
+        </div>
+        <div class="b-stat">
+          <span class="b-val blue">SCT</span>
+          <span class="b-lbl">Свои заводы и НИИ</span>
+        </div>
+      </section>
+
+      <!-- Geography of Engineering & Plants -->
+      <section class="geo-section">
+        <div class="geo-heading">Разработка и производственные площадки</div>
+        <div class="geo-grid">
+          <div class="geo-col primary">
+            <span class="geo-code">DE</span>
+            <span class="geo-title">Германия</span>
+            <span class="geo-desc">Разработка рецептур, технологии ESTER и контроль качества (Ведель)</span>
+          </div>
+          <div class="geo-col">
+            <span class="geo-code">EU</span>
+            <span class="geo-title">Литва</span>
+            <span class="geo-desc">Крупнейший завод UAB SCT Lubricants в Европе (Клайпеда)</span>
+          </div>
+          <div class="geo-col">
+            <span class="geo-code">BY / AE</span>
+            <span class="geo-title">Беларусь • ОАЭ</span>
+            <span class="geo-desc">Современные производственные площадки и логистика по стандартам SCT</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Practical Guide: How to Identify the Plant -->
+      <section class="plant-check">
+        <div class="plant-check-head">
+          <span class="plant-check-title">Как узнать завод-изготовитель</span>
+        </div>
+        <div class="plant-method">
+          <span class="plant-method-title">Оборотная этикетка</span>
+          <span class="plant-method-desc">Завод розлива (Литва, Беларусь или ОАЭ) указан в блоке производителя рядом со штрихкодом</span>
+        </div>
+        <div class="plant-method">
+          <span class="plant-method-title">Код Data Matrix на крышке</span>
+          <span class="plant-method-desc">Сканирование в национальной системе маркировки сразу показывает площадку и партию</span>
+        </div>
+      </section>
+
+      <!-- OEM Car Brands Grid -->
+      <footer class="oem-section">
+        <div class="oem-heading">Соответствие требованиям ведущих автопроизводителей</div>
+        <div class="logos-grid">
+          <div class="logo-slot"><img src="assets/car-logos/mercedes-benz-logo.svg" alt="Mercedes-Benz" /></div>
+          <div class="logo-slot"><img class="logo-detail" src="assets/car-logos/bmw-logo.svg" alt="BMW" /></div>
+          <div class="logo-slot"><img src="assets/car-logos/audi-logo.svg" alt="Audi" /></div>
+          <div class="logo-slot"><img class="logo-detail" src="assets/car-logos/porsche-logo.svg" alt="Porsche" /></div>
+          <div class="logo-slot"><img src="assets/car-logos/renault-logo.svg" alt="Renault" /></div>
+          <div class="logo-slot"><img class="logo-detail" src="assets/car-logos/ford-logo.png" alt="Ford" /></div>
+          <div class="logo-slot"><img src="assets/car-logos/toyota-logo.svg" alt="Toyota" /></div>
+          <div class="logo-slot"><img src="assets/car-logos/hyundai-logo.svg" alt="Hyundai" /></div>
+          <div class="logo-slot"><img src="assets/car-logos/kia-logo.svg" alt="Kia" /></div>
+          <div class="logo-slot"><img src="assets/car-logos/volvo-logo.svg" alt="Volvo" /></div>
+          <div class="logo-slot"><img src="assets/car-logos/peugeot-logo.svg" alt="Peugeot" /></div>
+          <div class="logo-slot"><span class="logo-more">И ДР.</span></div>
+        </div>
+      </footer>
+    </div>
+
+    <img id="el-shapka-top" class="shapka-top" src="assets/top_shapka.png" alt="" />
+    <img id="el-shapka-bottom" class="shapka-bottom" src="assets/bottom_shapka.png" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const prodId = params.get('prod') || MannolCore.getLastProductId();
+      const prod = MannolProducts.getProductById(prodId);
+
+      function applyTheme(data) {
+        if (!data) return;
+        const canvas = document.getElementById('slide-canvas');
+        if (data.bgImg) canvas.style.backgroundImage = `url('${data.bgImg}')`;
+        const scrimEl = document.getElementById('el-bg-scrim');
+        if (scrimEl) scrimEl.style.opacity = String(Math.max(0, Math.min(100, Number(data.bgDim || 0))) / 100);
+        const cleanCode = String(data.code || '').replace(/^MN\s*/i, '').trim();
+        const codeEl = document.getElementById('el-code');
+        if (codeEl && cleanCode) codeEl.textContent = cleanCode;
+      }
+
+      applyTheme({ bgImg: prod.bgImg, bgDim: 0, code: prod.code });
+
+      window.addEventListener('message', async (ev) => {
+        const msg = ev.data || {};
+        if (msg.type === 'MANNOL_SYNC_SLIDE' && msg.payload) {
+          applyTheme(msg.payload);
+        } else if (msg.type === 'MANNOL_EXPORT_SLIDE') {
+          try {
+            const el = document.getElementById('slide-canvas');
+            const fmt = msg.format || 'png';
+            const fname = msg.filename || `06_${prod.id}_brand.${fmt}`;
+            await MannolCore.exportCanvas(el, fname, fmt);
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: true, filename: fname }, '*');
+          } catch (err) {
+            window.parent.postMessage({ type: 'MANNOL_EXPORT_DONE', ok: false, error: String(err) }, '*');
+          }
+        }
+      });
+
+      window.parent.postMessage({ type: 'MANNOL_SLIDE_READY', slide: 'brand' }, '*');
+    })();
+  </script>
+</body>
+</html>

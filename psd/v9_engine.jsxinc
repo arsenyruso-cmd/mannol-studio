@@ -350,6 +350,19 @@ function buildAdaptiveHeader(doc, cfg) {
     }
 }
 
+function buildSkuBadge(doc, skuCode, cfg) {
+    var rawSku = (cfg && cfg.skuText !== undefined) ? cfg.skuText : skuCode;
+    var skuNum = String(rawSku || "").replace(/^MN/i, "").replace(/^\s+|\s+$/g, "");
+    if (!skuNum) return;
+
+    var topHdr = findLayer(doc, "\u0412\u0415\u0420\u0425\u041D\u042F\u042F \u0428\u0410\u041F\u041A\u0410");
+    var lyr = findLayer(doc, "V9_SKU_TEXT") || (topHdr ? findLayer(topHdr, "V9_SKU_TEXT") : null);
+    if (lyr && lyr.kind == LayerKind.TEXT) {
+        lyr.textItem.contents = skuNum;
+        lyr.visible = true;
+    }
+}
+
 function wrapValueInTwo(val) {
     var mid = Math.floor(val.length / 2);
     var bestIdx = -1;
@@ -362,10 +375,9 @@ function wrapValueInTwo(val) {
         }
     }
     if (bestIdx === -1) return val;
-    if (val.charAt(bestIdx) === "/") {
-        return val.substring(0, bestIdx + 1) + "\r" + val.substring(bestIdx + 1).replace(/^\s+/, "");
-    }
-    return val.substring(0, bestIdx) + "\r" + val.substring(bestIdx + 1);
+    var left  = val.substring(0, bestIdx).replace(/[\s\/]+$/, "");
+    var right = val.substring(bestIdx + 1).replace(/^[\s\/]+/, "");
+    return left + "\r" + right;
 }
 
 function createAdaptiveBlock(doc, parentGroup, name, line1, line2, rgb1, rgb2, basePt) {
@@ -482,6 +494,7 @@ function runV9Build(cfg, variants, finalDir, skuCode) {
         if (botHdr) botHdr.visible = true;
 
         buildAdaptiveHeader(doc, cfg);
+        buildSkuBadge(doc, skuCode, cfg);
 
         var bgRoot = findLayer(doc, "\u0424\u041E\u041D");
         if (bgRoot) {

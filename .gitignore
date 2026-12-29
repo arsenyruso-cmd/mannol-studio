@@ -2,6 +2,7 @@
 src/
 final/
 output/
+slides/out/
 
 # Binary/design/media files
 *.psd

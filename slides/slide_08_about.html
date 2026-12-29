@@ -65,6 +65,33 @@
         linear-gradient(90deg, rgba(9, 12, 18, 0.55) 0%, rgba(9, 12, 18, 0.0) 45%);
     }
 
+    /* Warm golden halftone dots & subtle left glow matching the rest of the MANNOL gallery */
+    .warm-left-glow {
+      position: absolute;
+      left: -120px;
+      bottom: 140px;
+      width: 560px;
+      height: 580px;
+      background: radial-gradient(circle at 32% 55%, rgba(254, 204, 0, 0.20) 0%, rgba(254, 204, 0, 0.07) 42%, transparent 72%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .warm-left-dots {
+      position: absolute;
+      left: -40px;
+      bottom: 150px;
+      width: 440px;
+      height: 540px;
+      background-image: radial-gradient(rgba(254, 204, 0, 0.34) 2.2px, transparent 2.3px);
+      background-size: 16px 16px;
+      transform: rotate(-14deg);
+      mask-image: radial-gradient(ellipse at 25% 55%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at 25% 55%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 82%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
     .content-stage {
       position: relative;
       z-index: 10;
@@ -113,8 +140,8 @@
     /* ── LOWER EDITORIAL 2-COLUMN SPREAD (ZERO 01/02/03, ZERO BOXES) ── */
     .editorial-spread {
       display: grid;
-      grid-template-columns: 315px 1fr;
-      gap: 36px;
+      grid-template-columns: 355px 1fr;
+      gap: 32px;
       align-items: stretch;
       padding-top: 22px;
       border-top: 2px solid rgba(255, 255, 255, 0.18);
@@ -154,11 +181,24 @@
 
     .kpi-num {
       font-family: var(--font-display);
-      font-size: 38px;
-      line-height: 1.02;
+      font-size: 46px;
+      line-height: 0.98;
       color: var(--mn-white);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+    }
+
+    .kpi-num .kpi-unit {
+      font-size: 26px;
+      margin-left: 6px;
+    }
+
+    .kpi-num .rub {
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 28px;
+      margin-left: 5px;
     }
 
     .kpi-num.yellow { color: var(--mn-yellow); }
@@ -212,6 +252,10 @@
       <div class="hero-bleed-fade"></div>
     </div>
 
+    <!-- Warm Left Halftone Dots & Glow -->
+    <div class="warm-left-glow"></div>
+    <div class="warm-left-dots"></div>
+
     <div id="el-code" class="sku-corner-chip">7915</div>
 
     <div id="content-stage" class="content-stage">
@@ -224,7 +268,7 @@
       <section class="editorial-spread">
         <div class="kpi-stack">
           <div class="kpi-block">
-            <span class="kpi-num yellow">С 1998 г.</span>
+            <span class="kpi-num yellow">С 1998<span class="kpi-unit">г.</span></span>
             <span class="kpi-cap">Более 25 лет на рынке</span>
           </div>
           <div class="kpi-block">
@@ -232,7 +276,7 @@
             <span class="kpi-cap">SKU: масла, фильтры и др.</span>
           </div>
           <div class="kpi-block">
-            <span class="kpi-num blue">~2,0 млрд ₽</span>
+            <span class="kpi-num blue">~2,0<span class="kpi-unit">млрд</span><span class="rub">₽</span></span>
             <span class="kpi-cap">Годовой оборот ТД «Русойл»</span>
           </div>
         </div>

@@ -23,6 +23,7 @@ description: Production rules, asset lookup workflow, and Photoshop .jsx invaria
 
 ## 3. `Mannol v9.psd` Layer Invariants (`1000 × 1334`, 3:4)
 - **Active Template**: `Mannol v9.psd` (with Ozon safe zones in `ВЕРХНЯЯ ШАПКА` and `НИЖНЯЯ ШАПКА`). Always keep `ВЕРХНЯЯ ШАПКА` and `НИЖНЯЯ ШАПКА` ON. No `ЧЗ` (Честный Знак).
+- **Top-Right SKU Badge (`V9_SKU_TEXT`)**: Template-owned text layer in `Mannol v9.psd` (at root or inside `ВЕРХНЯЯ ШАПКА`). `v9_engine.jsxinc` only updates its `textItem.contents` from `skuCode` (stripping the `MN` prefix, e.g. `MN7915` → `7915`, overridable via `PRODUCT_CONFIG.skuText`) and ensures it is visible, preserving the template's font, position, and effects.
 - **Dynamic Header (`V9_HEADER_TEXT`, hide legacy `ТИП МАСЛА`)**:
   - Always write **`ESTER`** (singular, NOT `ESTERS`).
   - Line 1 (`14 pt`, `#FECC00`): `МАСЛО МОТОРНОЕ` / `МАСЛО ТРАНСМИССИОННОЕ`.
@@ -59,7 +60,7 @@ description: Production rules, asset lookup workflow, and Photoshop .jsx invaria
 
 ## 4. Photoshop `.jsx` Technical Guardrails
 - **Auto-run Photoshop via COM**: After creating a `.jsx` script, automatically run it in Photoshop via PowerShell COM (`(New-Object -ComObject Photoshop.Application).DoJavaScriptFile("<abs_path>")`) assuming `Mannol v9.psd` is open. No need to verify exported `.jpg` files afterwards. Keep `v9_engine.jsxinc` silent on success (no blocking completion `alert(...)`; keep error `alert` in `catch`).
-- **Shared engine**: Always use `#include "v9_engine.jsxinc"` so each SKU script (`psd/build_v9_mnXXXX.jsx`) is a compact ~30-line config calling `runV9Build(PRODUCT_CONFIG, VARIANTS, FINAL_DIR, "MNXXXX")`.
+- **Shared engine**: Always use `#include "../v9_engine.jsxinc"` so each SKU script (`psd/skus/build_v9_mnXXXX.jsx`) is a compact ~30-line config calling `runV9Build(PRODUCT_CONFIG, VARIANTS, FINAL_DIR, "MNXXXX")`.
 - **Direct Canister Placement (`V9_CANISTER`) — NO `.psb` Smart Object**:
   - Hide legacy `КАНИСТРА` if present. Place canisters directly into group `V9_CANISTER` (positioned directly above `V9_PODIUMS`) using `fitLayerToBox` with `Math.max` scaling and bottom-center alignment to the exact pixel-measured `V9_CANISTER_BOXES`:
     - `250ML`: `{ x: 595, y: 553, w: 153, h: 547 }`
